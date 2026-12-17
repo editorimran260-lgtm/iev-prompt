@@ -1382,7 +1382,7 @@ body.search-focused .bottom-nav{
         <!-- YOUR PROFILE IMAGE -->
         <div class="brand-icon">
             <img
-                src="https://i.postimg.cc/nVSMbk4D/file-0000000008448211b5424efea8cd282d.png"
+                src="https://i.ibb.co/Df1DLsTd/file-0000000008448211b5424efea8cd282d.png"
                 alt="IEV PROMPT Logo"
             >
         </div>
@@ -1756,10 +1756,14 @@ async function loadContent(){
             }))
             : [];
 
-        allItems = sortNewest([
+        // Assign IDs before sorting so existing JSON order is preserved.
+        allItems = [
             ...allPrompts,
             ...allPresets
-        ]);
+        ];
+
+        assignPostIds(allItems);
+        allItems = sortNewest(allItems);
 
         renderTrending();
         renderContent();
@@ -1781,6 +1785,39 @@ async function loadContent(){
             <div class="state-box">Content unavailable.</div>
         `;
     }
+}
+
+/* POST ID SYSTEM */
+
+function assignPostIds(items){
+
+    // Keep every valid existing ID unchanged.
+    let highest = 0;
+
+    items.forEach(item=>{
+
+        const match = /^post(\d+)$/i.exec(
+            text(item.id).trim()
+        );
+
+        if(match){
+            highest = Math.max(highest,Number(match[1]));
+        }
+
+    });
+
+    // Assign the next available ID to items that do not have one.
+    items.forEach(item=>{
+
+        const currentId = text(item.id).trim();
+
+        if(/^post\d+$/i.test(currentId)) return;
+
+        highest++;
+
+        item.id = "post" + String(highest).padStart(4,"0");
+
+    });
 }
 
 /* CREATE CARD */
@@ -1839,7 +1876,19 @@ function createCard(item,trending=false){
 
     card.append(imageBox,info);
 
-    const openDetail = ()=>showDetail(item);
+    const openDetail = ()=>{
+
+        const exeLink = text(item.exeUrl).trim();
+
+        // If this post has an Exe.io short URL, open that first.
+        // If no short URL exists, keep the normal detail-page behavior.
+        if(exeLink.startsWith("https://") || exeLink.startsWith("http://")){
+            location.href = exeLink;
+            return;
+        }
+
+        showDetail(item);
+    };
 
     card.addEventListener("click",openDetail);
 
@@ -2198,12 +2247,30 @@ function findItem(id,type){
 
 function openInitialDetail(){
 
-    const params = new URLSearchParams(
+    // Exe.io can redirect to:
+    // https://your-site.github.io/?post=post0001
+    const queryParams = new URLSearchParams(location.search);
+    const postId = queryParams.get("post");
+
+    if(postId){
+
+        const item = allItems.find(item=>
+            String(item.id) === String(postId)
+        );
+
+        if(item){
+            showDetail(item,false);
+            return;
+        }
+    }
+
+    // Keep compatibility with the website's existing #id=...&type=... URLs.
+    const hashParams = new URLSearchParams(
         location.hash.replace(/^#/,"")
     );
 
-    const id = params.get("id");
-    const type = params.get("type");
+    const id = hashParams.get("id");
+    const type = hashParams.get("type");
 
     if(!id || !type) return;
 
