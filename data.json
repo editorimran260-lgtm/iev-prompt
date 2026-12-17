@@ -1,27 +1,34 @@
+
 {
   "prompts": [
     {
       "id": "p001",
       "title": "Cinematic AI Portrait",
+      "category": "AI PORTRAIT",
       "image": "https://images.unsplash.com/photo-1534528741775-53994a69daeb",
-      "downloads": 1250,
-      "created_at": "2026-12-15"
+      "description": "Create a stunning cinematic AI portrait with professional lighting, realistic skin texture and premium photography aesthetics.",
+      "action": "copy",
+      "prompt": "Create an ultra-realistic cinematic portrait of a beautiful young woman, professional editorial photography, natural skin texture, soft cinematic lighting, detailed facial features, elegant composition, shallow depth of field, 85mm portrait lens, rich cinematic color grading, photorealistic details, 8K resolution."
     },
     {
       "id": "p002",
       "title": "Luxury Product Photography",
+      "category": "PRODUCT PHOTOGRAPHY",
       "image": "https://images.unsplash.com/photo-1523275335684-37898b6baf30",
-      "downloads": 850,
-      "created_at": "2026-12-14"
+      "description": "Premium luxury product photography with elegant studio lighting and a professional commercial advertising look.",
+      "action": "copy",
+      "prompt": "Create premium luxury product photography featuring [PRODUCT NAME]. Place the product in a sophisticated studio environment, elegant composition, soft directional lighting, realistic reflections, beautiful shadows, clean luxury background, professional commercial advertising photography, ultra-detailed textures, sharp focus, photorealistic, 8K quality."
     }
   ],
   "presets": [
     {
       "id": "pr001",
       "title": "Cinematic Teal Preset",
+      "category": "LIGHTROOM PRESET",
       "image": "https://images.unsplash.com/photo-1470252649378-9c29740c9fa8",
-      "downloads": 650,
-      "created_at": "2026-12-13"
+      "description": "Download a cinematic teal color grading preset for your photography projects.",
+      "action": "download",
+      "download_url": "https://example.com/cinematic-teal-preset.xmp"
     }
   ]
 }
