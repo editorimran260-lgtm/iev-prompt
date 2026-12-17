@@ -1,10 +1,9 @@
-
 {
   "prompts": [
     {
       "id": "p001",
       "title": "Cinematic AI Portrait",
-      "url": "prompts/p001-cinematic-ai-portrait.html",
+      "exeUrl": "",
       "category": "AI PORTRAIT",
       "image": "https://images.unsplash.com/photo-1534528741775-53994a69daeb",
       "description": "Create an ultra-realistic cinematic portrait with professional editorial photography, natural skin details, premium lighting, sophisticated composition and stunning cinematic color grading.",
@@ -18,7 +17,7 @@
     {
       "id": "p002",
       "title": "Luxury Product Photography",
-      "url": "prompts/p002-luxury-product-photography.html",
+      "exeUrl": "",
       "category": "PRODUCT PHOTOGRAPHY",
       "image": "https://images.unsplash.com/photo-1523275335684-37898b6baf30",
       "description": "Generate premium commercial product photography with sophisticated studio lighting, realistic reflections, elegant backgrounds and luxury advertising aesthetics.",
@@ -34,7 +33,7 @@
     {
       "id": "pr001",
       "title": "Cinematic Teal Preset",
-      "url": "presets/pr001-cinematic-teal-preset.html",
+      "exeUrl": "",
       "category": "LIGHTROOM PRESET",
       "image": "https://images.unsplash.com/photo-1470252649378-9c29740c9fa8",
       "description": "A cinematic teal color grading preset designed to create atmospheric photography with rich shadows, balanced highlights and professional color tones.",
