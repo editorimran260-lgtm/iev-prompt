@@ -1,27 +1,4 @@
 {
   "prompts": [],
-  "presets": [
-    {
-      "id": "pr001",
-      "title": "Cinematic Teal Preset",
-      "exeUrl": "",
-      "category": "LIGHTROOM PRESET",
-      "image": "https://images.unsplash.com/photo-1470252649378-9c29740c9fa8",
-      "description": "A cinematic teal color grading preset designed to create atmospheric photography with rich shadows, balanced highlights and professional color tones.",
-      "action": "download",
-      "download_url": "https://example.com/cinematic-teal-preset.xmp",
-      "created_at": "2026-12-15",
-      "timestamp": 1797307200,
-      "trending": true,
-      "tags": [
-        "lightroom",
-        "teal",
-        "cinematic",
-        "color grading",
-        "preset",
-        "photography",
-        "editing"
-      ]
-    }
-  ]
+  "presets": []
 }
