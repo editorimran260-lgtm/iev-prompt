@@ -5,14 +5,23 @@
       "title": "Cinematic AI Portrait",
       "exeUrl": "",
       "category": "AI PORTRAIT",
-      "image": "https://images.unsplash.com/photo-1534528741775-53994a69daeb",
+      "image": "https://i.ibb.co/Df1DLsTd/file-0000000008448211b5424efea8cd282d.png",
       "description": "Create an ultra-realistic cinematic portrait with professional editorial photography, natural skin details, premium lighting, sophisticated composition and stunning cinematic color grading.",
       "action": "copy",
       "prompt": "Create an ultra-realistic, breathtaking cinematic portrait of a beautiful young woman, captured with the visual quality of a high-end professional fashion photography campaign. Preserve natural human anatomy, realistic facial proportions, authentic skin texture, subtle pores, delicate facial details and lifelike eyes with natural reflections. Her expression should feel confident, elegant and emotionally captivating. Style her with sophisticated contemporary fashion, carefully arranged hair and subtle premium makeup that enhances her natural beauty. Use professional cinematic studio lighting with a large soft key light, gentle fill lighting and a subtle rim light separating the subject from the background. Create beautiful highlights, naturally controlled shadows, realistic skin tones and exceptional tonal depth. Use an 85mm portrait lens aesthetic, wide aperture, shallow depth of field, creamy background bokeh and precise focus on the eyes. Compose the subject using professional editorial photography principles, with balanced framing and elegant visual storytelling. Apply rich cinematic color grading, refined contrast, natural highlights and sophisticated color harmony. The final image should look like a real photograph captured by an award-winning fashion photographer using a premium full-frame camera. Extremely detailed, photorealistic, professional retouching, natural textures, cinematic atmosphere, high dynamic range, 8K quality. Avoid artificial skin, plastic textures, distorted facial features, asymmetrical eyes, extra fingers, excessive smoothing, unrealistic lighting and oversaturated colors.",
       "created_at": "2026-12-17",
       "timestamp": 1797480000,
       "trending": true,
-      "tags": ["portrait", "cinematic", "woman", "photography", "realistic", "fashion", "editorial", "professional"]
+      "tags": [
+        "portrait",
+        "cinematic",
+        "woman",
+        "photography",
+        "realistic",
+        "fashion",
+        "editorial",
+        "professional"
+      ]
     },
     {
       "id": "p002",
@@ -26,7 +35,16 @@
       "created_at": "2026-12-16",
       "timestamp": 1797393600,
       "trending": true,
-      "tags": ["product", "luxury", "advertising", "commercial", "studio", "ecommerce", "branding", "photorealistic"]
+      "tags": [
+        "product",
+        "luxury",
+        "advertising",
+        "commercial",
+        "studio",
+        "ecommerce",
+        "branding",
+        "photorealistic"
+      ]
     }
   ],
   "presets": [
@@ -42,7 +60,15 @@
       "created_at": "2026-12-15",
       "timestamp": 1797307200,
       "trending": true,
-      "tags": ["lightroom", "teal", "cinematic", "color grading", "preset", "photography", "editing"]
+      "tags": [
+        "lightroom",
+        "teal",
+        "cinematic",
+        "color grading",
+        "preset",
+        "photography",
+        "editing"
+      ]
     }
   ]
 }
