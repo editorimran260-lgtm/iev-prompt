@@ -1,29 +1,5 @@
 {
-  "prompts": [
-    {
-      "id": "p002",
-      "title": "Luxury Product Photography",
-      "exeUrl": "",
-      "category": "PRODUCT PHOTOGRAPHY",
-      "image": "https://images.unsplash.com/photo-1523275335684-37898b6baf30",
-      "description": "Generate premium commercial product photography with sophisticated studio lighting, realistic reflections, elegant backgrounds and luxury advertising aesthetics.",
-      "action": "copy",
-      "prompt": "Create an exceptionally premium luxury commercial product photograph featuring [PRODUCT NAME]. The product must be the central visual focus, presented with perfect proportions, accurate physical details, realistic materials and authentic surface textures. Design a sophisticated high-end studio environment that complements the product's identity and perceived value. Use a carefully selected luxury background with subtle gradients, refined architectural elements and elegant environmental details. Illuminate the product using professional commercial studio lighting, including a large diffused key light, controlled fill lighting, carefully positioned rim lights and subtle accent lighting. Create realistic reflections, physically accurate shadows, beautiful highlights and natural light falloff across every visible surface. Position the product using a balanced editorial composition with deliberate negative space and strong visual hierarchy. Capture the image with the aesthetic of a professional medium-format commercial photography camera and a premium product photography lens. Ensure exceptional edge definition, precise focus, natural depth of field and realistic perspective. Apply sophisticated luxury color grading, refined contrast, controlled saturation and premium advertising aesthetics. The final result should resemble an international luxury brand advertising campaign, suitable for a premium e-commerce website, product launch, magazine advertisement or professional marketing campaign. Ultra-photorealistic, extraordinary detail, professional studio quality, 8K resolution. Do not introduce unwanted objects, distorted product geometry, inaccurate branding, artificial reflections, blurry details, excessive glow or distracting background elements.",
-      "created_at": "2026-12-16",
-      "timestamp": 1797393600,
-      "trending": true,
-      "tags": [
-        "product",
-        "luxury",
-        "advertising",
-        "commercial",
-        "studio",
-        "ecommerce",
-        "branding",
-        "photorealistic"
-      ]
-    }
-  ],
+  "prompts": [],
   "presets": [
     {
       "id": "pr001",
