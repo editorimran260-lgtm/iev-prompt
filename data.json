@@ -15,28 +15,5 @@
       "prompt": "Use the uploaded image as the base image. Strictly preserve the original 19 person, face, hairstyle, pose, outfit, framing, camera angle, and exact composition - 100% face match, no structural or proportional changes. Maintain the exact original aspect ratio and framing - no cropping, no zooming, no resizing, no stretching. Enhance to ultra-high resolution (8K quality) with refined micro-sharpness and realistic skin texture detail. Keep natural daylight exposure - do NOT darken the image. Preserve original brightness, white balance, and color accuracy. Apply a strong professional DSLR shallow depth of field effect (simulating f/1.2 - f/1.4 aperture). Create very strong, creamy, smooth background bokeh with heavy optical lens blur. Background must be significantly blurred while the subject remains tack sharp. Ensure clear subject separation with natural depth falloff. Blur intensity should be high and clearly noticeable, but edges of the subject must remain clean and unaffected. Maintain natural lighting, soft highlights, balanced contrast (no heavy contrast), realistic skin tones with subtle glowN, clean color grading, and natural exposure. Avoid dark cinematic tones. Ultra-realistic, photorealistic, extremely detailed, strong background blur, subject razor sharp, no new elements, no pose change, no object removal, no text, no watermark."
     }
   ],
-  "presets": [
-    {
-      "id": "pr001",
-      "title": "Cinematic Teal Preset",
-      "exeUrl": "",
-      "category": "LIGHTROOM PRESET",
-      "image": "https://images.unsplash.com/photo-1470252649378-9c29740c9fa8",
-      "description": "A cinematic teal color grading preset designed to create atmospheric photography with rich shadows, balanced highlights and professional color tones.",
-      "action": "download",
-      "download_url": "https://example.com/cinematic-teal-preset.xmp",
-      "created_at": "2026-12-15",
-      "timestamp": 1797307200,
-      "trending": true,
-      "tags": [
-        "lightroom",
-        "teal",
-        "cinematic",
-        "color grading",
-        "preset",
-        "photography",
-        "editing"
-      ]
-    }
-  ]
+  "presets": []
 }
