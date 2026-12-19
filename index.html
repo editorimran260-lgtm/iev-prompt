@@ -2,33 +2,60 @@
 <html lang="en" data-theme="light">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, interactive-widget=resizes-visual">
+<meta name="theme-color" content="#eef5ef">
 
 <link rel="icon" type="image/png" href="LOGO_URL_HERE">
 
 <title>IEV Prompt</title>
 
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
 <style>
+/* =========================================================
+   IEV PROMPT  ·  FOREST GLASS THEME
+========================================================= */
+
 :root {
-    --bg: #f8fafc;
-    --bg-glass: rgba(255,255,255,.94);
-    --card-bg: #ffffff;
-    --border: #e8edf5;
-    --text: #172033;
-    --sub: #718096;
-    --blue: #2563eb;
-    --green: #10b981;
-    --shadow: 0 5px 22px rgba(15,23,42,.045);
-    --premium-shadow: 0 12px 35px rgba(37,99,235,.09);
+    /* Forest palette */
+    --bg: #eef5ef;
+    --forest-950: #0b2417;
+    --forest-900: #103323;
+    --forest-800: #17482f;
+    --forest-700: #1d6140;
+    --forest-600: #278555;
+    --forest-500: #34a46c;
+    --forest-300: #86d2ab;
+    --forest-200: #b9e4cd;
+    --forest-100: #d8eee1;
+
+    --text: #10281b;
+    --sub: #5f7a6b;
+
+    /* Forest Glass tokens */
+    --glass: linear-gradient(145deg, rgba(255,255,255,.66), rgba(223,241,230,.40));
+    --glass-strong: linear-gradient(145deg, rgba(255,255,255,.82), rgba(232,245,237,.62));
+    --glass-border: rgba(255,255,255,.78);
+    --glass-blur: blur(20px) saturate(170%);
+    --glass-shadow:
+        0 10px 34px rgba(24,70,48,.10),
+        inset 0 1px 0 rgba(255,255,255,.95),
+        inset 0 -1px 0 rgba(52,164,108,.10);
+    --glass-shadow-hover:
+        0 18px 42px rgba(24,90,58,.18),
+        inset 0 1px 0 rgba(255,255,255,1),
+        inset 0 -1px 0 rgba(52,164,108,.14);
+
+    --grad-forest: linear-gradient(135deg, #3aa673 0%, #1d6b47 100%);
+
+    /* Motion */
+    --ease: cubic-bezier(.22, 1, .36, 1);
+    --spring: cubic-bezier(.34, 1.56, .64, 1);
 }
 
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: 'Segoe UI', sans-serif;
+    font-family: 'Segoe UI', system-ui, -apple-system, 'Noto Sans Bengali', sans-serif;
 }
 
 html, body {
@@ -44,10 +71,95 @@ body {
     align-items: center;
     min-height: 100vh;
     overflow-x: hidden;
+    transition: padding-bottom .5s var(--ease);
+}
+
+body.has-ad {
+    padding-bottom: 165px;
 }
 
 button, a, input {
     -webkit-tap-highlight-color: transparent;
+}
+
+/* ================= SVG ICON SYSTEM ================= */
+
+.ic {
+    width: 1.15em;
+    height: 1.15em;
+    display: block;
+    flex-shrink: 0;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* ================= FOREST BACKGROUND ================= */
+
+.forest-bg {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+    background: linear-gradient(180deg, #f5faf6 0%, #ecf4ee 55%, #e5efe7 100%);
+}
+
+.orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+    will-change: transform;
+}
+
+.orb.o1 {
+    width: 340px; height: 340px;
+    left: -90px; top: -70px;
+    background: radial-gradient(circle, #7fcfa3, transparent 68%);
+    opacity: .55;
+    animation: drift1 22s ease-in-out infinite alternate;
+}
+
+.orb.o2 {
+    width: 380px; height: 380px;
+    right: -120px; top: 24%;
+    background: radial-gradient(circle, #b7e3c8, transparent 68%);
+    opacity: .6;
+    animation: drift2 27s ease-in-out infinite alternate;
+}
+
+.orb.o3 {
+    width: 320px; height: 320px;
+    left: 18%; bottom: -130px;
+    background: radial-gradient(circle, #5cbb8a, transparent 68%);
+    opacity: .34;
+    animation: drift3 31s ease-in-out infinite alternate;
+}
+
+.forest-bg::after {
+    content: '';
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: 160px;
+    opacity: .075;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='160' viewBox='0 0 240 160'%3E%3Cg fill='%231d6140'%3E%3Cpath d='M62 40L78 86H70L86 118H74L92 146H68V160H56V146H32L50 118H38L54 86H46Z'/%3E%3Cpath d='M170 76L182 112H176L190 138H180L194 154H176V160H164V154H146L160 138H150L164 112H158Z'/%3E%3C/g%3E%3C/svg%3E") repeat-x bottom;
+    -webkit-mask-image: linear-gradient(to top, #000 20%, transparent);
+            mask-image: linear-gradient(to top, #000 20%, transparent);
+}
+
+@keyframes drift1 {
+    from { transform: translate3d(0, 0, 0) scale(1); }
+    to   { transform: translate3d(60px, 80px, 0) scale(1.15); }
+}
+@keyframes drift2 {
+    from { transform: translate3d(0, 0, 0) scale(1.05); }
+    to   { transform: translate3d(-70px, -60px, 0) scale(.92); }
+}
+@keyframes drift3 {
+    from { transform: translate3d(0, 0, 0) scale(1); }
+    to   { transform: translate3d(90px, -40px, 0) scale(1.2); }
 }
 
 .desktop-main-wrap,
@@ -62,19 +174,24 @@ button, a, input {
 .top-navbar {
     width: 100%;
     max-width: 450px;
-    background: var(--bg-glass);
-    border: 1px solid var(--border);
-    border-radius: 24px;
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    border-radius: 26px;
     display: grid;
     grid-template-columns: 45px 1fr 40px;
     align-items: center;
     padding: 12px 14px;
     margin: 12px 0 20px;
     gap: 9px;
-    box-shadow: var(--shadow);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    transition: box-shadow .35s ease, transform .35s ease;
+    box-shadow: var(--glass-shadow);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    animation: navDrop .9s var(--ease) backwards;
+}
+
+@keyframes navDrop {
+    from { opacity: 0; transform: translateY(-26px) scale(.97); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
 }
 
 .navbar-logo-container {
@@ -82,7 +199,9 @@ button, a, input {
     height: 40px;
     border-radius: 50%;
     overflow: hidden;
-    background: #eef2ff;
+    background: var(--forest-100);
+    border: 2px solid #fff;
+    box-shadow: 0 4px 14px rgba(29,97,64,.22);
 }
 
 .navbar-logo-container img {
@@ -94,15 +213,19 @@ button, a, input {
 .navbar-brand {
     font-size: 1.3rem;
     font-weight: 900;
-    color: var(--text);
     text-decoration: none;
     letter-spacing: -.5px;
+    background: linear-gradient(120deg, var(--forest-900), var(--forest-500));
+    -webkit-background-clip: text;
+            background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: var(--forest-800);
 }
 
 .nav-icon-btn {
-    background: #eff6ff;
-    border: 1px solid #dbeafe;
-    color: var(--blue);
+    background: rgba(255,255,255,.7);
+    border: 1px solid rgba(255,255,255,.9);
+    color: var(--forest-700);
     width: 38px;
     height: 38px;
     border-radius: 50%;
@@ -111,13 +234,17 @@ button, a, input {
     justify-content: center;
     cursor: pointer;
     text-decoration: none;
-    transition: .3s ease;
+    font-size: 1.15rem;
+    box-shadow: 0 4px 12px rgba(29,97,64,.12);
+    transition: transform .45s var(--spring), background .35s ease, color .35s ease, box-shadow .35s ease;
 }
 
-.nav-icon-btn:hover {
-    background: var(--blue);
-    color: white;
-    transform: translateY(-2px);
+.nav-icon-btn:hover,
+.nav-icon-btn:active {
+    background: var(--grad-forest);
+    color: #fff;
+    transform: translateY(-2px) rotate(-8deg) scale(1.06);
+    box-shadow: 0 8px 18px rgba(29,97,64,.32);
 }
 
 /* ================= MAIN ================= */
@@ -134,18 +261,12 @@ button, a, input {
 
 .page-view.active {
     display: block;
-    animation: pageReveal .45s cubic-bezier(.2,.8,.2,1);
+    animation: pageIn .65s var(--ease) backwards;
 }
 
-@keyframes pageReveal {
-    from {
-        opacity: 0;
-        transform: translateY(10px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+@keyframes pageIn {
+    from { transform: translateY(16px); }
+    to   { transform: translateY(0); }
 }
 
 /* ================= SEARCH ================= */
@@ -154,6 +275,12 @@ button, a, input {
     width: 100%;
     position: relative;
     margin-bottom: 22px;
+    animation: riseIn .8s var(--ease) .08s backwards;
+}
+
+@keyframes riseIn {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: translateY(0); }
 }
 
 .search-wrapper::before {
@@ -161,14 +288,23 @@ button, a, input {
     position: absolute;
     inset: -2px;
     border-radius: 50px;
-    background: linear-gradient(120deg,#2563eb,#7c3aed,#ec4899);
+    background: linear-gradient(120deg, #6ee7b7, #10b981, #0f766e, #84cc16, #6ee7b7);
+    background-size: 300% 100%;
     opacity: 0;
-    transition: opacity .35s ease;
+    transform: scale(.985);
+    transition: opacity .45s var(--ease), transform .55s var(--ease);
     z-index: 0;
+    animation: ringFlow 5s linear infinite;
+}
+
+@keyframes ringFlow {
+    from { background-position: 0% 0; }
+    to   { background-position: 300% 0; }
 }
 
 .search-wrapper:focus-within::before {
     opacity: 1;
+    transform: scale(1);
 }
 
 .search-icon {
@@ -177,21 +313,21 @@ button, a, input {
     top: 50%;
     transform: translateY(-50%);
     color: var(--sub);
-    font-size: .95rem;
+    font-size: 1.05rem;
     z-index: 2;
     pointer-events: none;
-    transition: .3s ease;
+    transition: color .35s ease, transform .5s var(--spring);
 }
 
 .search-wrapper:focus-within .search-icon {
-    color: var(--blue);
-    transform: translateY(-50%) scale(1.12);
+    color: var(--forest-600);
+    transform: translateY(-50%) scale(1.14);
 }
 
 .search-bar {
     width: 100%;
-    background: white;
-    border: 1.5px solid var(--border);
+    background: var(--glass-strong);
+    border: 1.5px solid var(--glass-border);
     color: var(--text);
     padding: 16px 48px;
     border-radius: 50px;
@@ -200,41 +336,57 @@ button, a, input {
     font-weight: 500;
     position: relative;
     z-index: 1;
-    box-shadow: var(--shadow);
-    transition: .3s ease;
+    box-shadow: var(--glass-shadow);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    transition: background .4s ease, border-color .4s ease, box-shadow .45s var(--ease);
 }
 
 .search-bar::placeholder {
-    color: #94a3b8;
+    color: #8aa497;
 }
 
 .search-bar:focus {
     border-color: transparent;
-    box-shadow: 0 8px 25px rgba(37,99,235,.12);
+    background: #fbfefc;
+    box-shadow: 0 12px 30px rgba(29,97,64,.16);
 }
 
 .search-clear {
     position: absolute;
     right: 14px;
     top: 50%;
-    transform: translateY(-50%) scale(.8);
-    background: #ef4444;
-    color: white;
+    transform: translateY(-50%);
+    background: rgba(29,97,64,.12);
+    color: var(--forest-700);
     border: none;
-    width: 27px;
-    height: 27px;
+    width: 28px;
+    height: 28px;
     border-radius: 50%;
     display: none;
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    font-size: .7rem;
+    font-size: .85rem;
     z-index: 2;
+    transition: background .3s ease, color .3s ease, rotate .45s var(--spring);
+}
+
+.search-clear:hover,
+.search-clear:active {
+    background: var(--forest-600);
+    color: #fff;
+    rotate: 90deg;
 }
 
 .search-clear.visible {
     display: flex;
-    transform: translateY(-50%) scale(1);
+    animation: popIn .45s var(--spring) backwards;
+}
+
+@keyframes popIn {
+    from { scale: .3; opacity: 0; }
+    to   { scale: 1; opacity: 1; }
 }
 
 /* ================= SECTION HEADER ================= */
@@ -244,32 +396,92 @@ button, a, input {
     align-items: center;
     justify-content: space-between;
     margin: 4px 4px 13px;
+    animation: riseIn .8s var(--ease) .12s backwards;
 }
 
 .section-title {
     font-size: 1rem;
     font-weight: 850;
-    color: var(--text);
+    color: var(--forest-900);
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 10px;
 }
 
-.section-title i {
-    color: #f59e0b;
+.title-chip {
+    width: 30px;
+    height: 30px;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    color: #fff;
+    font-size: 1.05rem;
+    background: var(--grad-forest);
+    box-shadow: 0 6px 14px rgba(29,97,64,.30), inset 0 1px 0 rgba(255,255,255,.35);
 }
 
 .section-count {
     font-size: .75rem;
-    font-weight: 700;
-    color: #64748b;
-    background: white;
-    padding: 5px 12px;
+    font-weight: 800;
+    color: var(--forest-700);
+    background: var(--glass);
+    padding: 5px 13px;
     border-radius: 50px;
-    border: 1px solid var(--border);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
 }
 
-/* ================= TRENDING ================= */
+/* ================= TYPE BADGES (AI / FILE) ================= */
+
+.type-badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 4px 12px 4px 4px;
+    border-radius: 50px;
+    font-size: .64rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: #fff;
+    background: rgba(9,32,21,.50);
+    border: 1px solid rgba(255,255,255,.30);
+    box-shadow: 0 6px 16px rgba(5,25,15,.24), inset 0 1px 0 rgba(255,255,255,.28);
+    backdrop-filter: blur(14px) saturate(170%);
+    -webkit-backdrop-filter: blur(14px) saturate(170%);
+    z-index: 3;
+}
+
+.type-badge .chip {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.55), 0 2px 6px rgba(0,0,0,.2);
+}
+
+.type-badge .chip .ic {
+    width: 13px;
+    height: 13px;
+    stroke-width: 2;
+}
+
+.type-badge.ai .chip {
+    background: linear-gradient(135deg, #bbf7d0, #34d399 55%, #059669);
+    color: #053b27;
+}
+
+.type-badge.file .chip {
+    background: linear-gradient(135deg, #fde68a, #fbbf24 55%, #d97706);
+    color: #3d2400;
+}
+
+/* ================= TRENDING (animation untouched) ================= */
 
 .trending-section {
     margin-bottom: 24px;
@@ -310,25 +522,19 @@ button, a, input {
 .trending-image-wrap {
     width: 190px;
     height: 175px;
-    border-radius: 16px;
+    border-radius: 20px;
     overflow: hidden;
     position: relative;
-
-    /* GLASSMORPHISM */
-
-    background: rgba(255, 255, 255, 0.33);
-    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
-    backdrop-filter: blur(5.5px);
-    -webkit-backdrop-filter: blur(5.5px);
-    border: 1px solid rgba(255, 255, 255, 0.18);
-
+    background: var(--forest-100);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
     transition: transform .4s cubic-bezier(.2,.8,.2,1),
                 box-shadow .4s ease;
 }
 
 .trending-card:hover .trending-image-wrap {
     transform: translateY(-4px);
-    box-shadow: 0 13px 28px rgba(37,99,235,.15);
+    box-shadow: 0 13px 28px rgba(29,97,64,.22);
 }
 
 .trending-card:active .trending-image-wrap {
@@ -348,63 +554,10 @@ button, a, input {
     transform: scale(1.07);
 }
 
-.trending-type-badge {
-    position: absolute;
-    top: 10px;
-    left: 10px;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 6px 11px;
-    border-radius: 50px;
-    font-size: .65rem;
-    font-weight: 850;
-    letter-spacing: .6px;
-    color: #ffffff;
-    background: rgba(37,99,235,.78);
-    border: 1px solid rgba(255,255,255,.35);
-    box-shadow: 0 4px 12px rgba(0,0,0,.15);
-    backdrop-filter: blur(10px);
-}
-
-.trending-type-badge.file {
-    background: rgba(5,150,105,.85);
-}
-
-.trending-type-badge svg {
-    width: 14px;
-    height: 14px;
-    stroke: white;
-    fill: none;
-}
-
-.trending-badge {
-    position: absolute;
-    top: 10px;
-    right: 10px;
-    background: rgba(15,23,42,.68);
-    color: white;
-    font-size: .7rem;
-    font-weight: 750;
-    padding: 5px 9px;
-    border-radius: 50px;
-    display: flex;
-    align-items: center;
-    gap: 5px;
-    border: 1px solid rgba(255,255,255,.25);
-    backdrop-filter: blur(8px);
-}
-
-.trending-badge svg {
-    width: 13px;
-    height: 13px;
-    stroke: white;
-}
-
 .trending-title {
     font-size: .87rem;
     font-weight: 750;
-    color: var(--text);
+    color: var(--forest-900);
     margin-top: 9px;
     padding: 0 3px;
     white-space: nowrap;
@@ -416,142 +569,201 @@ button, a, input {
 
 .gallery-container {
     display: grid;
-    grid-template-columns: repeat(2,minmax(0,1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 11px;
     width: 100%;
 }
 
 .card {
+    position: relative;
+    overflow: hidden;
     display: flex;
     flex-direction: column;
     cursor: pointer;
     text-decoration: none;
-
-    /* GLASSMORPHISM */
-
-    background: rgba(255, 255, 255, 0.33);
-    border-radius: 16px;
-    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
-    backdrop-filter: blur(5.5px);
-    -webkit-backdrop-filter: blur(5.5px);
-    border: 1px solid rgba(255, 255, 255, 0.18);
-
-    padding: 8px;
-    transition: transform .4s cubic-bezier(.2,.8,.2,1),
-                box-shadow .4s ease,
-                border-color .3s ease;
     min-width: 0;
+    padding: 8px;
+    border-radius: 22px;
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    transition: transform .55s var(--ease),
+                box-shadow .55s var(--ease),
+                border-color .4s ease;
+    animation: cardIn .8s var(--ease) backwards;
+    animation-delay: calc(var(--i, 0) * 60ms);
 }
 
-.card:hover {
-    transform: translateY(-5px);
-    box-shadow: var(--premium-shadow);
-    border-color: #c7d8ff;
+.card.fast {
+    animation: cardFade .3s ease backwards;
+    animation-delay: 0s;
+}
+
+@keyframes cardIn {
+    from { opacity: 0; transform: translateY(26px) scale(.95); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes cardFade {
+    from { opacity: 0; transform: scale(.97); }
+    to   { opacity: 1; transform: scale(1); }
+}
+
+/* glass sheen */
+.card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(115deg, transparent 32%, rgba(255,255,255,.60) 48%, transparent 64%);
+    transform: translateX(-130%);
+    transition: transform 1s var(--ease);
+    pointer-events: none;
+    z-index: 4;
+}
+
+@media (hover: hover) {
+    .card:hover {
+        transform: translateY(-7px);
+        box-shadow: var(--glass-shadow-hover);
+        border-color: #fff;
+    }
+    .card:hover::after {
+        transform: translateX(130%);
+    }
+    .card:hover .image-container img {
+        transform: scale(1.07);
+    }
 }
 
 .card:active {
-    transform: scale(.975);
+    transform: scale(.965);
+    transition-duration: .18s;
 }
 
 .image-container {
     width: 100%;
     height: 190px;
-    border-radius: 15px;
+    border-radius: 16px;
     overflow: hidden;
-    background: #e2e8f0;
     margin-bottom: 9px;
     position: relative;
+    background: linear-gradient(110deg, #d3e8da 30%, #eaf5ee 50%, #d3e8da 70%);
+    background-size: 220% 100%;
+    animation: shimmer 1.7s linear infinite;
+}
+
+@keyframes shimmer {
+    from { background-position: 120% 0; }
+    to   { background-position: -120% 0; }
 }
 
 .image-container img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform .55s cubic-bezier(.2,.8,.2,1);
+    transition: transform .9s var(--ease), opacity .8s ease;
 }
 
-.card:hover .image-container img {
-    transform: scale(1.055);
+img.fade {
+    opacity: 0;
 }
 
-/* ================= PREMIUM SVG BADGES ================= */
-
-.card-type-badge {
-    position: absolute;
-    top: 10px;
-    left: 10px;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 6px 11px;
-    border-radius: 50px;
-    font-size: .66rem;
-    font-weight: 850;
-    letter-spacing: .6px;
-
-    /* Changed text color */
-
-    color: #ffffff;
-
-    background: rgba(37,99,235,.85);
-    border: 1px solid rgba(255,255,255,.35);
-    box-shadow: 0 5px 15px rgba(0,0,0,.15);
-    backdrop-filter: blur(10px);
-    z-index: 3;
-}
-
-.card-type-badge.file {
-    background: rgba(5,150,105,.88);
-}
-
-.card-type-badge svg {
-    width: 15px;
-    height: 15px;
-    fill: none;
-    stroke: white;
-    stroke-width: 1.8;
-    stroke-linecap: round;
-    stroke-linejoin: round;
+img.fade.loaded {
+    opacity: 1;
 }
 
 .card-title {
     font-size: .85rem;
     font-weight: 700;
-    color: var(--text);
+    color: var(--forest-900);
     display: -webkit-box;
     -webkit-line-clamp: 1;
     -webkit-box-orient: vertical;
     overflow: hidden;
-    padding: 0 4px 3px;
+    padding: 0 5px 4px;
+}
+
+.empty-state {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 34px 10px;
+    color: var(--sub);
+    font-weight: 600;
+    font-size: .92rem;
+    animation: cardFade .45s ease backwards;
+}
+
+.empty-state .ic {
+    width: 44px;
+    height: 44px;
+    color: var(--forest-500);
+    stroke-width: 1.4;
 }
 
 /* ================= BOTTOM NAV ================= */
 
 .bottom-nav {
     position: fixed;
-    bottom: 16px;
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
     left: 50%;
     transform: translateX(-50%);
     z-index: 9998;
     width: calc(100% - 20px);
     max-width: 460px;
+    transition: transform .55s var(--ease), opacity .35s ease;
+    animation: navRise .9s var(--ease) .25s backwards;
+}
+
+@keyframes navRise {
+    from { opacity: 0; translate: 0 40px; }
+    to   { opacity: 1; translate: 0 0; }
+}
+
+/* hide while the keyboard is open (search typing) */
+body.kb-open .bottom-nav {
+    transform: translate(-50%, 170%);
+    opacity: 0;
+    pointer-events: none;
 }
 
 .bottom-nav-inner {
+    position: relative;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 6px;
     padding: 7px;
-    background: rgba(255,255,255,.88);
-    border: 1px solid rgba(226,232,240,.95);
+    background: var(--glass-strong);
+    border: 1px solid var(--glass-border);
     border-radius: 50px;
-    box-shadow: 0 8px 32px rgba(31,38,135,.13);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
+    box-shadow: 0 14px 40px rgba(16,60,38,.20), inset 0 1px 0 rgba(255,255,255,1);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+}
+
+.nav-indicator {
+    position: absolute;
+    top: 7px;
+    bottom: 7px;
+    left: 7px;
+    width: calc((100% - 26px) / 3);
+    border-radius: 50px;
+    background: var(--grad-forest);
+    box-shadow: 0 8px 20px rgba(29,97,64,.38), inset 0 1px 0 rgba(255,255,255,.35);
+    transform: translateX(calc(var(--idx, 0) * (100% + 6px)));
+    transition: transform .6s var(--ease);
+    z-index: 0;
 }
 
 .bottom-nav-item {
+    position: relative;
+    z-index: 1;
     flex: 1;
     display: flex;
     flex-direction: row;
@@ -566,9 +778,13 @@ button, a, input {
     cursor: pointer;
     padding: 11px 8px;
     border-radius: 50px;
-    transition: .3s ease;
+    transition: color .4s ease, transform .35s var(--spring);
     white-space: nowrap;
     min-width: 0;
+}
+
+.bottom-nav-item:active {
+    transform: scale(.93);
 }
 
 .nav-icon-wrap {
@@ -577,10 +793,8 @@ button, a, input {
     justify-content: center;
     width: 22px;
     height: 22px;
-}
-
-.bottom-nav-item i {
-    font-size: 1.05rem;
+    font-size: 1.2rem;
+    transition: transform .55s var(--spring);
 }
 
 .nav-label {
@@ -590,33 +804,46 @@ button, a, input {
 }
 
 .bottom-nav-item.active {
-    color: var(--blue);
-    background: #eff6ff;
-    border-color: #dbeafe;
+    color: #fff;
 }
 
-.bottom-nav-item.active i {
-    color: var(--blue);
+.bottom-nav-item.active .nav-icon-wrap {
+    transform: scale(1.12) rotate(-6deg);
 }
 
 /* ================= ADS ================= */
 
 .bottom-sticky-ad {
     position: fixed;
-    bottom: 84px;
+    bottom: calc(84px + env(safe-area-inset-bottom, 0px));
     left: 50%;
     transform: translateX(-50%);
     width: calc(100% - 24px);
     max-width: 440px;
-    background: white;
-    border: 1px solid var(--border);
+    background: var(--glass-strong);
+    border: 1px solid var(--glass-border);
     padding: 10px 16px;
     display: none;
     align-items: center;
     justify-content: space-between;
     z-index: 9997;
-    border-radius: 20px;
-    box-shadow: 0 -4px 20px rgba(0,0,0,.09);
+    border-radius: 22px;
+    box-shadow: 0 -4px 26px rgba(16,60,38,.14), inset 0 1px 0 #fff;
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    transition: transform .55s var(--ease), opacity .35s ease;
+    animation: adRise .9s var(--ease) .5s backwards;
+}
+
+@keyframes adRise {
+    from { opacity: 0; translate: 0 34px; }
+    to   { opacity: 1; translate: 0 0; }
+}
+
+body.kb-open .bottom-sticky-ad {
+    transform: translate(-50%, 220%);
+    opacity: 0;
+    pointer-events: none;
 }
 
 .ad-bottom-left {
@@ -629,9 +856,10 @@ button, a, input {
 .ad-bottom-icon {
     width: 44px;
     height: 44px;
-    border-radius: 11px;
+    border-radius: 12px;
     object-fit: cover;
     flex-shrink: 0;
+    box-shadow: 0 4px 12px rgba(16,60,38,.18);
 }
 
 .ad-bottom-details {
@@ -643,7 +871,7 @@ button, a, input {
 .ad-bottom-title {
     font-size: .95rem;
     font-weight: 800;
-    color: var(--text);
+    color: var(--forest-900);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -654,11 +882,17 @@ button, a, input {
     color: var(--sub);
     display: flex;
     align-items: center;
-    gap: 4px;
+    gap: 5px;
+}
+
+.ad-bottom-sub .ic {
+    width: 13px;
+    height: 13px;
+    color: var(--forest-600);
 }
 
 .ad-bottom-open-btn {
-    background: #1a73e8;
+    background: var(--grad-forest);
     color: white;
     padding: 9px 22px;
     border-radius: 50px;
@@ -666,6 +900,12 @@ button, a, input {
     font-weight: 750;
     text-decoration: none;
     flex-shrink: 0;
+    box-shadow: 0 6px 16px rgba(29,97,64,.32), inset 0 1px 0 rgba(255,255,255,.3);
+    transition: transform .4s var(--spring), box-shadow .35s ease;
+}
+
+.ad-bottom-open-btn:active {
+    transform: scale(.93);
 }
 
 /* ================= DESKTOP ================= */
@@ -712,11 +952,20 @@ button, a, input {
         left: 0;
         width: 250px;
         height: 100vh;
-        background: white;
-        border-right: 1px solid var(--border);
+        background: var(--glass-strong);
+        border-right: 1px solid var(--glass-border);
+        box-shadow: 8px 0 40px rgba(16,60,38,.07), inset -1px 0 0 rgba(255,255,255,.8);
+        backdrop-filter: var(--glass-blur);
+        -webkit-backdrop-filter: var(--glass-blur);
         padding: 24px 16px;
         gap: 7px;
         z-index: 200;
+        animation: sideIn .9s var(--ease) backwards;
+    }
+
+    @keyframes sideIn {
+        from { opacity: 0; translate: -40px 0; }
+        to   { opacity: 1; translate: 0 0; }
     }
 
     .sidebar-brand {
@@ -725,7 +974,7 @@ button, a, input {
         gap: 12px;
         padding: 4px 8px 20px;
         margin-bottom: 8px;
-        border-bottom: 1px solid var(--border);
+        border-bottom: 1px solid rgba(29,97,64,.12);
         text-decoration: none;
     }
 
@@ -734,7 +983,9 @@ button, a, input {
         height: 40px;
         border-radius: 50%;
         overflow: hidden;
-        background: #eef2ff;
+        background: var(--forest-100);
+        border: 2px solid #fff;
+        box-shadow: 0 4px 14px rgba(29,97,64,.22);
         flex-shrink: 0;
     }
 
@@ -747,7 +998,10 @@ button, a, input {
     .sidebar-brand-name {
         font-size: 1.2rem;
         font-weight: 850;
-        color: var(--text);
+        background: linear-gradient(120deg, var(--forest-900), var(--forest-500));
+        -webkit-background-clip: text;
+                background-clip: text;
+        -webkit-text-fill-color: transparent;
     }
 
     .sidebar-nav-item {
@@ -755,7 +1009,7 @@ button, a, input {
         align-items: center;
         gap: 12px;
         padding: 13px 16px;
-        border-radius: 13px;
+        border-radius: 15px;
         font-size: .92rem;
         font-weight: 650;
         color: var(--sub);
@@ -764,23 +1018,34 @@ button, a, input {
         border: 1px solid transparent;
         width: 100%;
         text-align: left;
-        transition: .3s ease;
+        transition: background .45s var(--ease), color .35s ease,
+                    transform .5s var(--ease), box-shadow .45s var(--ease);
+    }
+
+    .sidebar-nav-item .ic {
+        font-size: 1.2rem;
+        transition: transform .5s var(--spring);
     }
 
     .sidebar-nav-item:hover {
-        background: #f8fafc;
-        color: var(--text);
+        background: rgba(255,255,255,.7);
+        color: var(--forest-800);
+        transform: translateX(4px);
+    }
+
+    .sidebar-nav-item:hover .ic {
+        transform: scale(1.12) rotate(-6deg);
     }
 
     .sidebar-nav-item.active {
-        background: #eff6ff;
-        color: var(--blue);
-        border-color: #dbeafe;
+        background: var(--grad-forest);
+        color: #fff;
+        box-shadow: 0 10px 22px rgba(29,97,64,.32), inset 0 1px 0 rgba(255,255,255,.3);
     }
 
     .sidebar-divider {
         height: 1px;
-        background: var(--border);
+        background: rgba(29,97,64,.12);
         margin: 10px 0;
     }
 
@@ -790,14 +1055,25 @@ button, a, input {
         justify-content: center;
         gap: 10px;
         padding: 13px 16px;
-        border-radius: 13px;
+        border-radius: 15px;
         font-size: .92rem;
         font-weight: 750;
         color: white;
-        background: #24a1de;
+        background: linear-gradient(135deg, var(--forest-700), var(--forest-950));
         text-decoration: none;
         width: 100%;
         margin-top: auto;
+        box-shadow: 0 10px 22px rgba(16,60,38,.28), inset 0 1px 0 rgba(255,255,255,.2);
+        transition: transform .5s var(--spring), box-shadow .4s ease;
+    }
+
+    .sidebar-tg-btn .ic {
+        font-size: 1.15rem;
+    }
+
+    .sidebar-tg-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 16px 28px rgba(16,60,38,.36), inset 0 1px 0 rgba(255,255,255,.2);
     }
 
     .bottom-nav,
@@ -815,6 +1091,7 @@ button, a, input {
         max-width: none !important;
         bottom: 0 !important;
         border-radius: 0 !important;
+        transform: none !important;
     }
 
     .desktop-main-wrap {
@@ -831,8 +1108,11 @@ button, a, input {
         align-items: center;
         justify-content: space-between;
         padding: 16px 40px;
-        background: white;
-        border-bottom: 1px solid var(--border);
+        background: var(--glass-strong);
+        border-bottom: 1px solid var(--glass-border);
+        box-shadow: 0 8px 30px rgba(16,60,38,.06);
+        backdrop-filter: var(--glass-blur);
+        -webkit-backdrop-filter: var(--glass-blur);
         position: sticky;
         top: 0;
         z-index: 100;
@@ -842,7 +1122,7 @@ button, a, input {
     .desktop-topbar-title {
         font-size: 1.2rem;
         font-weight: 850;
-        color: var(--text);
+        color: var(--forest-900);
     }
 
     .desktop-topbar-search {
@@ -852,27 +1132,35 @@ button, a, input {
 
     .desktop-topbar-search input {
         width: 100%;
-        background: #f8fafc;
-        border: 1.5px solid var(--border);
+        background: rgba(255,255,255,.65);
+        border: 1.5px solid var(--glass-border);
         color: var(--text);
-        padding: 12px 18px 12px 42px;
+        padding: 12px 18px 12px 44px;
         border-radius: 50px;
         outline: none;
         font-size: .9rem;
-        transition: .3s ease;
+        transition: border-color .4s ease, background .4s ease,
+                    box-shadow .5s var(--ease), width .5s var(--ease);
     }
 
     .desktop-topbar-search input:focus {
-        border-color: #93c5fd;
-        background: white;
+        border-color: var(--forest-300);
+        background: #fff;
+        box-shadow: 0 0 0 5px rgba(52,164,108,.16);
     }
 
-    .desktop-topbar-search i {
+    .desktop-topbar-search .ic {
         position: absolute;
-        left: 15px;
+        left: 16px;
         top: 50%;
         transform: translateY(-50%);
         color: var(--sub);
+        font-size: 1.05rem;
+        transition: color .35s ease;
+    }
+
+    .desktop-topbar-search:focus-within .ic {
+        color: var(--forest-600);
     }
 
     .desktop-content {
@@ -891,7 +1179,7 @@ button, a, input {
     }
 
     .gallery-container {
-        grid-template-columns: repeat(3,1fr) !important;
+        grid-template-columns: repeat(3, 1fr) !important;
         gap: 19px !important;
     }
 
@@ -912,7 +1200,7 @@ button, a, input {
 
 @media (min-width: 1200px) {
     .gallery-container {
-        grid-template-columns: repeat(4,1fr) !important;
+        grid-template-columns: repeat(4, 1fr) !important;
         gap: 21px !important;
     }
 
@@ -921,13 +1209,15 @@ button, a, input {
     }
 }
 
-/* ================= SMOOTH ANIMATIONS ================= */
+/* ================= REDUCED MOTION ================= */
 
 @media (prefers-reduced-motion: reduce) {
     *,
     *::before,
     *::after {
         animation-duration: .01ms !important;
+        animation-delay: 0s !important;
+        animation-iteration-count: 1 !important;
         transition-duration: .01ms !important;
         scroll-behavior: auto !important;
     }
@@ -937,34 +1227,102 @@ button, a, input {
 
 <body>
 
+<!-- ============ PREMIUM SVG ICON SPRITE ============ -->
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+
+        <!-- Home -->
+        <symbol id="i-home" viewBox="0 0 24 24">
+            <path d="M3.6 10.9 12 3.6l8.4 7.3V19a1.9 1.9 0 0 1-1.9 1.9h-13A1.9 1.9 0 0 1 3.6 19z" fill="currentColor" fill-opacity=".15"/>
+            <path d="M9.4 20.9v-5.3a2.6 2.6 0 0 1 5.2 0v5.3"/>
+            <path d="M2.8 11.6 12 3.6l9.2 8"/>
+        </symbol>
+
+        <!-- Sparkle (AI) -->
+        <symbol id="i-sparkle" viewBox="0 0 24 24">
+            <path d="M11 3.2c.6 4.9 2.3 6.6 7.2 7.2-4.9.6-6.6 2.3-7.2 7.2-.6-4.9-2.3-6.6-7.2-7.2 4.9-.6 6.6-2.3 7.2-7.2z" fill="currentColor" fill-opacity=".18"/>
+            <path d="M18.4 15.4c.25 2 .95 2.7 2.9 2.9-1.95.25-2.65.95-2.9 2.9-.25-1.95-.95-2.65-2.9-2.9 1.95-.2 2.65-.9 2.9-2.9z" fill="currentColor" fill-opacity=".3"/>
+            <path d="M18.8 2.8v3M17.3 4.3h3"/>
+        </symbol>
+
+        <!-- File download -->
+        <symbol id="i-file" viewBox="0 0 24 24">
+            <path d="M14 3H7.5A2.5 2.5 0 0 0 5 5.5v13A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5V8z" fill="currentColor" fill-opacity=".15"/>
+            <path d="M14 3v3.4A1.6 1.6 0 0 0 15.6 8H19"/>
+            <path d="M12 11.3v5.4"/>
+            <path d="m9.6 14.4 2.4 2.4 2.4-2.4"/>
+        </symbol>
+
+        <!-- Search -->
+        <symbol id="i-search" viewBox="0 0 24 24">
+            <circle cx="10.8" cy="10.8" r="6.8" fill="currentColor" fill-opacity=".13"/>
+            <path d="m15.8 15.8 4.6 4.6"/>
+            <path d="M8 9.4a3.2 3.2 0 0 1 2.6-2.2" opacity=".7"/>
+        </symbol>
+
+        <!-- Close -->
+        <symbol id="i-close" viewBox="0 0 24 24">
+            <path d="M6.8 6.8l10.4 10.4M17.2 6.8 6.8 17.2" stroke-width="2.2"/>
+        </symbol>
+
+        <!-- Telegram (paper plane) -->
+        <symbol id="i-telegram" viewBox="0 0 24 24">
+            <path d="M20.7 4.3 3.8 10.8c-.8.3-.8 1.4 0 1.7l4.3 1.6 1.7 5.3c.2.6 1 .8 1.4.3l2.4-2.5 4.4 3.2c.6.4 1.4.1 1.6-.6L22 5.7c.2-.9-.6-1.7-1.3-1.4z" fill="currentColor" fill-opacity=".16"/>
+            <path d="m8.3 14.1 9-6.5"/>
+            <path d="m10 19.4.2-3.9"/>
+        </symbol>
+
+        <!-- Trending -->
+        <symbol id="i-trending" viewBox="0 0 24 24">
+            <path d="M3 17.2 9 11l4 4 8-8.2V20H3z" fill="currentColor" fill-opacity=".14" stroke="none"/>
+            <path d="m3 17 6-6.2 4 4 7.4-7.6"/>
+            <path d="M15.4 7.2h5v5"/>
+            <path d="M3 20.6h18" opacity=".55"/>
+        </symbol>
+
+        <!-- Layers (All content) -->
+        <symbol id="i-layers" viewBox="0 0 24 24">
+            <path d="M12 3.4 3.4 8 12 12.6 20.6 8z" fill="currentColor" fill-opacity=".2"/>
+            <path d="m3.4 12.1 8.6 4.6 8.6-4.6"/>
+            <path d="m3.4 16.2 8.6 4.6 8.6-4.6"/>
+        </symbol>
+
+        <!-- Play store -->
+        <symbol id="i-play" viewBox="0 0 24 24">
+            <path d="M5.4 3.9v16.2a.9.9 0 0 0 1.35.78l13.9-8.1a.9.9 0 0 0 0-1.56L6.75 3.12a.9.9 0 0 0-1.35.78z" fill="currentColor" fill-opacity=".2"/>
+            <path d="m5.6 4.1 9 7.9-9 7.9"/>
+        </symbol>
+
+        <!-- Empty -->
+        <symbol id="i-empty" viewBox="0 0 24 24">
+            <rect x="3.5" y="4.5" width="17" height="15" rx="4" fill="currentColor" fill-opacity=".12"/>
+            <path d="M8 10.2h.01M16 10.2h.01" stroke-width="2.4"/>
+            <path d="M9 15.4c1.8-1.4 4.2-1.4 6 0"/>
+        </symbol>
+
+    </defs>
+</svg>
+
+<!-- FOREST BACKGROUND -->
+
+<div class="forest-bg" aria-hidden="true">
+    <span class="orb o1"></span>
+    <span class="orb o2"></span>
+    <span class="orb o3"></span>
+</div>
+
 <!-- POST MANAGEMENT -->
 
 <div id="postsData" style="display:none;">
 
     <div class="post"
-         data-title="Sample AI Prompt 1"
-         data-image="https://picsum.photos/seed/iev1/500/500"
+         data-title="High Quality Colour"
+         data-image="https://i.postimg.cc/TPKzz5Wz/IMG-20261107-WA1381.jpg"
          data-type="prompt"
-         data-link="Details.html"
+         data-link="High-Quality-Colour.html"
          data-trending="true"
          data-date="2026-12-19"></div>
-
-    <div class="post"
-         data-title="Sample File 1"
-         data-image="https://picsum.photos/seed/iev2/500/500"
-         data-type="file"
-         data-link="sample-file-1.html"
-         data-trending="true"
-         data-date="2026-12-18"
-         data-downloads="120"></div>
-
-    <div class="post"
-         data-title="Sample AI Prompt 2"
-         data-image="https://picsum.photos/seed/iev3/500/500"
-         data-type="prompt"
-         data-link="prompt/Details.html"
-         data-trending="false"
-         data-date="2026-12-17"></div>
 
 </div>
 
@@ -984,7 +1342,7 @@ button, a, input {
 
     <a class="sidebar-brand" href="./">
         <div class="sidebar-brand-logo">
-            <img src="LOGO_URL_HERE" alt="IEV Logo">
+            <img src="https://i.ibb.co/Df1DLsTd/file-0000000008448211b5424efea8cd282d.png" alt="IEV Logo">
         </div>
         <span class="sidebar-brand-name">IEV Prompt</span>
     </a>
@@ -992,21 +1350,21 @@ button, a, input {
     <button class="sidebar-nav-item active"
             id="sideNavHome"
             onclick="switchTab('home')">
-        <i class="fa-solid fa-house"></i>
+        <svg class="ic"><use href="#i-home"/></svg>
         Home
     </button>
 
     <button class="sidebar-nav-item"
             id="sideNavPrompt"
             onclick="switchTab('prompt')">
-        <i class="fa-solid fa-robot"></i>
+        <svg class="ic"><use href="#i-sparkle"/></svg>
         AI Prompt
     </button>
 
     <button class="sidebar-nav-item"
             id="sideNavFile"
             onclick="switchTab('file')">
-        <i class="fa-solid fa-file-arrow-down"></i>
+        <svg class="ic"><use href="#i-file"/></svg>
         File
     </button>
 
@@ -1016,7 +1374,7 @@ button, a, input {
        href="https://t.me/kingimran09"
        target="_blank"
        rel="noopener">
-        <i class="fa-brands fa-telegram"></i>
+        <svg class="ic"><use href="#i-telegram"/></svg>
         Telegram
     </a>
 
@@ -1034,7 +1392,7 @@ button, a, input {
         </span>
 
         <div class="desktop-topbar-search">
-            <i class="fa-solid fa-magnifying-glass"></i>
+            <svg class="ic"><use href="#i-search"/></svg>
 
             <input type="search"
                    id="desktopSearchInput"
@@ -1052,7 +1410,7 @@ button, a, input {
         <nav class="top-navbar">
 
             <div class="navbar-logo-container">
-                <img src="LOGO_URL_HERE" alt="IEV Logo">
+                <img src="https://i.ibb.co/Df1DLsTd/file-0000000008448211b5424efea8cd282d.png" alt="IEV Logo">
             </div>
 
             <a href="./" class="navbar-brand">
@@ -1064,7 +1422,7 @@ button, a, input {
                rel="noopener"
                class="nav-icon-btn"
                aria-label="Telegram">
-                <i class="fa-brands fa-telegram"></i>
+                <svg class="ic"><use href="#i-telegram"/></svg>
             </a>
 
         </nav>
@@ -1077,19 +1435,20 @@ button, a, input {
 
                 <div class="search-wrapper">
 
-                    <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                    <svg class="ic search-icon"><use href="#i-search"/></svg>
 
                     <input type="search"
                            class="search-bar"
                            id="searchInput"
-                           placeholder="Search prompts & files...">
+                           placeholder="Search prompts & files..."
+                           enterkeyhint="search">
 
                     <button class="search-clear"
                             id="clearHome"
                             onclick="clearSearch('searchInput')"
                             aria-label="Clear search">
 
-                        <i class="fa-solid fa-xmark"></i>
+                        <svg class="ic" style="width:14px;height:14px"><use href="#i-close"/></svg>
 
                     </button>
 
@@ -1104,7 +1463,9 @@ button, a, input {
                     <div class="section-header">
 
                         <div class="section-title">
-                            <i class="fa-solid fa-fire"></i>
+                            <span class="title-chip">
+                                <svg class="ic"><use href="#i-trending"/></svg>
+                            </span>
                             Trending
                         </div>
 
@@ -1128,8 +1489,9 @@ button, a, input {
                     <div class="section-header">
 
                         <div class="section-title">
-                            <i class="fa-solid fa-layer-group"
-                               style="color:var(--blue);"></i>
+                            <span class="title-chip">
+                                <svg class="ic"><use href="#i-layers"/></svg>
+                            </span>
                             All Content
                         </div>
 
@@ -1154,19 +1516,20 @@ button, a, input {
 
                 <div class="search-wrapper">
 
-                    <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                    <svg class="ic search-icon"><use href="#i-search"/></svg>
 
                     <input type="search"
                            class="search-bar"
                            id="searchPrompt"
-                           placeholder="Search AI prompts...">
+                           placeholder="Search AI prompts..."
+                           enterkeyhint="search">
 
                     <button class="search-clear"
                             id="clearPrompt"
                             onclick="clearSearch('searchPrompt')"
                             aria-label="Clear search">
 
-                        <i class="fa-solid fa-xmark"></i>
+                        <svg class="ic" style="width:14px;height:14px"><use href="#i-close"/></svg>
 
                     </button>
 
@@ -1184,19 +1547,20 @@ button, a, input {
 
                 <div class="search-wrapper">
 
-                    <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                    <svg class="ic search-icon"><use href="#i-search"/></svg>
 
                     <input type="search"
                            class="search-bar"
                            id="searchFile"
-                           placeholder="Search files...">
+                           placeholder="Search files..."
+                           enterkeyhint="search">
 
                     <button class="search-clear"
                             id="clearFile"
                             onclick="clearSearch('searchFile')"
                             aria-label="Clear search">
 
-                        <i class="fa-solid fa-xmark"></i>
+                        <svg class="ic" style="width:14px;height:14px"><use href="#i-close"/></svg>
 
                     </button>
 
@@ -1230,8 +1594,7 @@ button, a, input {
                 </span>
 
                 <span class="ad-bottom-sub">
-                    <i class="fa-brands fa-google-play"
-                       style="color:#01875f;"></i>
+                    <svg class="ic"><use href="#i-play"/></svg>
                     Google Play
                 </span>
 
@@ -1251,16 +1614,18 @@ button, a, input {
 
     <!-- MOBILE BOTTOM NAV -->
 
-    <nav class="bottom-nav">
+    <nav class="bottom-nav" id="bottomNav">
 
-        <div class="bottom-nav-inner">
+        <div class="bottom-nav-inner" id="bottomNavInner" style="--idx:0">
+
+            <span class="nav-indicator"></span>
 
             <button class="bottom-nav-item active"
                     id="navHome"
                     onclick="switchTab('home')">
 
                 <span class="nav-icon-wrap">
-                    <i class="fa-solid fa-house"></i>
+                    <svg class="ic"><use href="#i-home"/></svg>
                 </span>
 
                 <span class="nav-label">Home</span>
@@ -1272,7 +1637,7 @@ button, a, input {
                     onclick="switchTab('prompt')">
 
                 <span class="nav-icon-wrap">
-                    <i class="fa-solid fa-robot"></i>
+                    <svg class="ic"><use href="#i-sparkle"/></svg>
                 </span>
 
                 <span class="nav-label">AI Prompt</span>
@@ -1284,7 +1649,7 @@ button, a, input {
                     onclick="switchTab('file')">
 
                 <span class="nav-icon-wrap">
-                    <i class="fa-solid fa-file-arrow-down"></i>
+                    <svg class="ic"><use href="#i-file"/></svg>
                 </span>
 
                 <span class="nav-label">File</span>
@@ -1423,53 +1788,29 @@ function init() {
 }
 
 /* =========================================
-   PREMIUM SVG ICON SYSTEM
+   SVG ICON HELPER (uses the sprite)
 ========================================= */
 
-function createSVG(type) {
+function icon(id, cls) {
 
     const ns = 'http://www.w3.org/2000/svg';
 
     const svg = document.createElementNS(ns, 'svg');
 
-    svg.setAttribute('viewBox', '0 0 24 24');
-    svg.setAttribute('fill', 'none');
-    svg.setAttribute('stroke', 'currentColor');
-    svg.setAttribute('stroke-width', '1.8');
-    svg.setAttribute('stroke-linecap', 'round');
-    svg.setAttribute('stroke-linejoin', 'round');
+    svg.setAttribute('class', 'ic' + (cls ? ' ' + cls : ''));
+
     svg.setAttribute('aria-hidden', 'true');
 
-    const paths = type === 'file'
-        ? [
-            ['path', {d:'M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z'}],
-            ['path', {d:'M14 2v6h6'}],
-            ['path', {d:'M12 12v6'}],
-            ['path', {d:'m9 15 3 3 3-3'}]
-        ]
-        : [
-            ['rect', {x:'3',y:'3',width:'18',height:'18',rx:'5'}],
-            ['path', {d:'M8 10h8'}],
-            ['path', {d:'M8 14h5'}],
-            ['path', {d:'m15 17 2 2 4-4'}]
-        ];
+    const use = document.createElementNS(ns, 'use');
 
-    paths.forEach(([tag, attrs]) => {
+    use.setAttribute('href', '#' + id);
 
-        const el = document.createElementNS(ns, tag);
-
-        Object.entries(attrs).forEach(([key, value]) => {
-            el.setAttribute(key, value);
-        });
-
-        svg.appendChild(el);
-
-    });
+    svg.appendChild(use);
 
     return svg;
 }
 
-/* Premium Badge */
+/* Badge (AI / FILE) */
 
 function makeBadge(className, type) {
 
@@ -1478,24 +1819,47 @@ function makeBadge(className, type) {
     const span = document.createElement('span');
 
     span.className =
-        className + ' ' + (isFile ? 'file' : 'ai');
+        className + ' type-badge ' + (isFile ? 'file' : 'ai');
 
-    span.appendChild(createSVG(isFile ? 'file' : 'ai'));
+    const chip = document.createElement('span');
 
-    span.appendChild(
-        document.createTextNode(isFile ? ' FILE' : ' AI')
-    );
+    chip.className = 'chip';
+
+    chip.appendChild(icon(isFile ? 'i-file' : 'i-sparkle'));
+
+    const label = document.createElement('span');
+
+    label.className = 'lbl';
+
+    label.textContent = isFile ? 'FILE' : 'AI';
+
+    span.appendChild(chip);
+
+    span.appendChild(label);
 
     return span;
 }
 
 /* Image */
 
-function makeImg(src, alt) {
+function makeImg(src, alt, fade) {
 
     const img = document.createElement('img');
 
-    img.src = src;
+    if (fade) {
+
+        img.classList.add('fade');
+
+        img.onload = function() {
+            this.classList.add('loaded');
+        };
+
+    }
+
+    img.onerror = function() {
+        this.classList.add('loaded');
+        this.style.opacity = '.25';
+    };
 
     img.alt = alt;
 
@@ -1505,9 +1869,7 @@ function makeImg(src, alt) {
 
     img.draggable = false;
 
-    img.onerror = function() {
-        this.style.opacity = '.25';
-    };
+    img.src = src;
 
     return img;
 }
@@ -1576,7 +1938,7 @@ function renderTrending(items) {
 
         wrap.className = 'trending-image-wrap';
 
-        wrap.appendChild(makeImg(item.image, item.title));
+        wrap.appendChild(makeImg(item.image, item.title, false));
 
         wrap.appendChild(
             makeBadge('trending-type-badge', item.type)
@@ -1626,7 +1988,9 @@ function getGalleryId(type) {
 
 }
 
-function renderCards(type, list) {
+/* mode: undefined = staggered entrance, 'fast' = quick fade (search) */
+
+function renderCards(type, list, mode) {
 
     const container =
         document.getElementById(getGalleryId(type));
@@ -1637,24 +2001,31 @@ function renderCards(type, list) {
 
     if (!list.length) {
 
-        const p = document.createElement('p');
+        const box = document.createElement('div');
 
-        p.style.cssText =
-            'grid-column:1/-1;text-align:center;color:var(--sub);padding:25px;';
+        box.className = 'empty-state';
 
-        p.textContent = 'No items found.';
+        box.appendChild(icon('i-empty'));
 
-        container.appendChild(p);
+        const t = document.createElement('span');
+
+        t.textContent = 'No items found.';
+
+        box.appendChild(t);
+
+        container.appendChild(box);
 
         return;
 
     }
 
-    list.forEach(item => {
+    list.forEach((item, i) => {
 
         const card = document.createElement('a');
 
-        card.className = 'card';
+        card.className = 'card' + (mode === 'fast' ? ' fast' : '');
+
+        card.style.setProperty('--i', Math.min(i, 10));
 
         card.href = item.link;
 
@@ -1663,7 +2034,7 @@ function renderCards(type, list) {
         imgWrap.className = 'image-container';
 
         imgWrap.appendChild(
-            makeImg(item.image, item.title)
+            makeImg(item.image, item.title, true)
         );
 
         imgWrap.appendChild(
@@ -1702,6 +2073,13 @@ function switchTab(type) {
 
     document.getElementById('navFile')
         .classList.toggle('active', type === 'file');
+
+    /* Sliding indicator */
+
+    const idxMap = { home: 0, prompt: 1, file: 2 };
+
+    document.getElementById('bottomNavInner')
+        .style.setProperty('--idx', idxMap[type]);
 
     const sideHome =
         document.getElementById('sideNavHome');
@@ -1805,7 +2183,7 @@ function handleDesktopSearch(val) {
             p => matchTitle(p, q)
         );
 
-        renderCards('home', filtered);
+        renderCards('home', filtered, 'fast');
 
         document.getElementById('allContentCount').textContent =
             filtered.length;
@@ -1823,7 +2201,8 @@ function handleDesktopSearch(val) {
 
         renderCards(
             'prompt',
-            allPrompts.filter(p => matchTitle(p, q))
+            allPrompts.filter(p => matchTitle(p, q)),
+            'fast'
         );
 
     }
@@ -1832,7 +2211,8 @@ function handleDesktopSearch(val) {
 
         renderCards(
             'file',
-            allFiles.filter(p => matchTitle(p, q))
+            allFiles.filter(p => matchTitle(p, q)),
+            'fast'
         );
 
     }
@@ -1865,6 +2245,8 @@ function setupAds() {
     document.getElementById('fixedBottomAd').style.display =
         'flex';
 
+    document.body.classList.add('has-ad');
+
 }
 
 /* =========================================
@@ -1881,21 +2263,24 @@ function clearSearch(inputId) {
 
     if (inputId === 'searchInput') {
 
-        renderCards('home', allHomeItems);
+        renderCards('home', allHomeItems, 'fast');
 
         document.getElementById('allContentCount').textContent =
             allHomeItems.length;
+
+        document.getElementById('trendingSection').style.display =
+            allHomeItems.some(p => p.trending) ? 'block' : 'none';
 
         renderTrending(allHomeItems);
 
     }
 
     if (inputId === 'searchPrompt') {
-        renderCards('prompt', allPrompts);
+        renderCards('prompt', allPrompts, 'fast');
     }
 
     if (inputId === 'searchFile') {
-        renderCards('file', allFiles);
+        renderCards('file', allFiles, 'fast');
     }
 
     updateClearButtons();
@@ -1943,7 +2328,7 @@ document.getElementById('searchInput')
         p => matchTitle(p, q)
     );
 
-    renderCards('home', filtered);
+    renderCards('home', filtered, 'fast');
 
     document.getElementById('allContentCount').textContent =
         filtered.length;
@@ -1968,7 +2353,8 @@ document.getElementById('searchPrompt')
 
     renderCards(
         'prompt',
-        allPrompts.filter(p => matchTitle(p, q))
+        allPrompts.filter(p => matchTitle(p, q)),
+        'fast'
     );
 
     updateClearButtons();
@@ -1984,12 +2370,123 @@ document.getElementById('searchFile')
 
     renderCards(
         'file',
-        allFiles.filter(p => matchTitle(p, q))
+        allFiles.filter(p => matchTitle(p, q)),
+        'fast'
     );
 
     updateClearButtons();
 
 });
+
+/* =========================================
+   KEYBOARD FIX
+   Hide the bottom navigation while the
+   on-screen keyboard is open, so it never
+   jumps above the keyboard during search.
+========================================= */
+
+(function keyboardGuard() {
+
+    const ids = ['searchInput', 'searchPrompt', 'searchFile'];
+
+    const inputs = ids
+        .map(id => document.getElementById(id))
+        .filter(Boolean);
+
+    const setKb = (open) => {
+        document.body.classList.toggle('kb-open', open);
+    };
+
+    const anyFocused = () =>
+        inputs.some(i => i === document.activeElement);
+
+    inputs.forEach(inp => {
+
+        inp.addEventListener('focus', () => setKb(true));
+
+        inp.addEventListener('blur', () => {
+            setTimeout(() => {
+                if (!anyFocused()) setKb(false);
+            }, 140);
+        });
+
+        inp.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') inp.blur();
+        });
+
+    });
+
+    /* Tap outside the search box closes keyboard */
+
+    document.addEventListener('touchstart', (e) => {
+
+        const a = document.activeElement;
+
+        if (
+            a &&
+            a.classList &&
+            a.classList.contains('search-bar') &&
+            !e.target.closest('.search-wrapper')
+        ) {
+            a.blur();
+        }
+
+    }, { passive: true });
+
+    /* Keyboard closed by the back button / gesture */
+
+    let baseH = window.innerHeight;
+
+    let kbSeen = false;
+
+    function checkViewport() {
+
+        const vh = window.visualViewport
+            ? window.visualViewport.height
+            : window.innerHeight;
+
+        const open = vh < baseH * 0.78;
+
+        if (open) {
+
+            kbSeen = true;
+
+        }
+
+        else if (kbSeen) {
+
+            kbSeen = false;
+
+            const a = document.activeElement;
+
+            if (a && a.classList && a.classList.contains('search-bar')) {
+                a.blur();
+            }
+
+            setKb(false);
+
+        }
+
+        if (!open && !anyFocused()) {
+            baseH = Math.max(baseH, window.innerHeight);
+        }
+
+    }
+
+    if (window.visualViewport) {
+        window.visualViewport.addEventListener('resize', checkViewport);
+    }
+
+    window.addEventListener('resize', checkViewport);
+
+    window.addEventListener('orientationchange', () => {
+        setTimeout(() => {
+            baseH = window.innerHeight;
+            kbSeen = false;
+        }, 400);
+    });
+
+})();
 
 /* Start */
 
