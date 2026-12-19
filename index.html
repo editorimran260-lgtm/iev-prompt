@@ -1,1291 +1,935 @@
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#061713">
-<title>IEV PROMPT — Premium AI Library</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="LOGO_URL_HERE">
+
+<title>IEV Prompt</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
 <style>
-:root{
-    --bg:#04130f;
-    --panel:rgba(19,55,44,.65);
-    --mint:#9affdf;
-    --green:#42d6a8;
-    --text:#edfff7;
-    --muted:#91b2a4;
-    --border:rgba(179,255,220,.14);
-    --shadow:0 12px 35px rgba(0,0,0,.24);
-    --ease:cubic-bezier(.22,1,.36,1);
-    --nav-height:82px;
+:root {
+    --bg: #f8fafc;
+    --bg-glass: rgba(255,255,255,.94);
+    --card-bg: #ffffff;
+    --border: #e8edf5;
+    --text: #172033;
+    --sub: #718096;
+    --blue: #2563eb;
+    --green: #10b981;
+    --shadow: 0 5px 22px rgba(15,23,42,.045);
+    --premium-shadow: 0 12px 35px rgba(37,99,235,.09);
 }
 
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    -webkit-tap-highlight-color:transparent;
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
 }
 
-html{
-    scroll-behavior:smooth;
+html, body {
+    background: var(--bg);
+    scroll-behavior: smooth;
 }
 
-body{
-    min-height:100vh;
-    padding-bottom:calc(var(--nav-height) + 25px);
-    background:
-        radial-gradient(ellipse at 10% 0%,rgba(56,190,139,.16),transparent 40%),
-        radial-gradient(ellipse at 95% 40%,rgba(32,154,143,.10),transparent 38%),
-        linear-gradient(145deg,#04130f,#0a211c 55%,#071b20);
-    color:var(--text);
-    font-family:Inter,sans-serif;
-    overflow-x:hidden;
+body {
+    color: var(--text);
+    padding: 0 8px 90px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    overflow-x: hidden;
 }
 
-body.detail-open{
-    padding-bottom:20px;
+button, a, input {
+    -webkit-tap-highlight-color: transparent;
 }
 
-button,input{
-    font:inherit;
+.desktop-main-wrap,
+.top-navbar,
+#mainView {
+    position: relative;
+    z-index: 10;
 }
 
-button{
-    cursor:pointer;
+/* ================= NAVBAR ================= */
+
+.top-navbar {
+    width: 100%;
+    max-width: 450px;
+    background: var(--bg-glass);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    display: grid;
+    grid-template-columns: 45px 1fr 40px;
+    align-items: center;
+    padding: 12px 14px;
+    margin: 12px 0 20px;
+    gap: 9px;
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    transition: box-shadow .35s ease, transform .35s ease;
 }
 
-button:focus-visible,
-a:focus-visible,
-input:focus-visible{
-    outline:2px solid var(--mint);
-    outline-offset:4px;
+.navbar-logo-container {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: #eef2ff;
 }
 
-svg{
-    width:22px;
-    height:22px;
-    flex-shrink:0;
+.navbar-logo-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
 }
 
-.glass{
-    background:var(--panel);
-    border:1px solid var(--border);
-    box-shadow:var(--shadow);
+.navbar-brand {
+    font-size: 1.3rem;
+    font-weight: 900;
+    color: var(--text);
+    text-decoration: none;
+    letter-spacing: -.5px;
 }
 
-/* BACKGROUND */
-
-.background-effects{
-    position:fixed;
-    inset:0;
-    pointer-events:none;
-    overflow:hidden;
-    z-index:-1;
+.nav-icon-btn {
+    background: #eff6ff;
+    border: 1px solid #dbeafe;
+    color: var(--blue);
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    text-decoration: none;
+    transition: .3s ease;
 }
 
-.glow{
-    position:absolute;
-    border-radius:50%;
-    filter:blur(75px);
-    opacity:.11;
+.nav-icon-btn:hover {
+    background: var(--blue);
+    color: white;
+    transform: translateY(-2px);
 }
 
-.glow.one{
-    width:350px;
-    height:350px;
-    background:#50ffc0;
-    top:-180px;
-    left:-120px;
+/* ================= MAIN ================= */
+
+#mainView {
+    width: 100%;
+    max-width: 450px;
 }
 
-.glow.two{
-    width:300px;
-    height:300px;
-    background:#20c6a6;
-    right:-160px;
-    top:40%;
+.page-view {
+    width: 100%;
+    display: none;
 }
 
-.glow.three{
-    width:250px;
-    height:250px;
-    background:#56bfa0;
-    bottom:-150px;
-    left:20%;
+.page-view.active {
+    display: block;
+    animation: pageReveal .45s cubic-bezier(.2,.8,.2,1);
 }
 
-/* HEADER */
-
-.header{
-    max-width:1500px;
-    margin:auto;
-    padding:23px 30px;
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-}
-
-.brand{
-    display:flex;
-    align-items:center;
-    gap:13px;
-    cursor:pointer;
-    transition:transform .35s var(--ease);
-}
-
-.brand:hover{
-    transform:translateY(-2px);
-}
-
-/* PREMIUM ROUND PROFILE IMAGE */
-
-.brand-icon{
-    width:49px;
-    height:49px;
-    flex-shrink:0;
-    display:grid;
-    place-items:center;
-    overflow:hidden;
-    border-radius:50%;
-    padding:3px;
-    position:relative;
-    background:linear-gradient(145deg,#a8ffe0,#36c997,#9affdf);
-    box-shadow:
-        0 0 0 2px rgba(154,255,223,.12),
-        0 0 18px rgba(66,214,168,.25),
-        0 7px 20px rgba(0,0,0,.3);
-    transition:
-        transform .45s var(--ease),
-        box-shadow .45s ease;
-    animation:profileGlow 4s ease-in-out infinite;
-}
-
-.brand-icon::before{
-    content:"";
-    position:absolute;
-    inset:-3px;
-    border-radius:50%;
-    background:conic-gradient(
-        transparent,
-        #a8ffe0,
-        #42d6a8,
-        transparent,
-        #9affdf
-    );
-    animation:profileRotate 7s linear infinite;
-}
-
-.brand-icon img{
-    width:100%;
-    height:100%;
-    object-fit:cover;
-    border-radius:50%;
-    position:relative;
-    z-index:1;
-    border:2px solid #08271d;
-    transition:transform .5s var(--ease);
-}
-
-.brand-icon:hover{
-    transform:scale(1.09) rotate(-5deg);
-    box-shadow:
-        0 0 0 3px rgba(154,255,223,.18),
-        0 0 28px rgba(66,214,168,.48),
-        0 8px 25px rgba(0,0,0,.35);
-}
-
-.brand-icon:hover img{
-    transform:scale(1.09);
-}
-
-.brand-icon:active{
-    transform:scale(.91);
-}
-
-@keyframes profileGlow{
-    50%{
-        box-shadow:
-            0 0 0 2px rgba(154,255,223,.2),
-            0 0 25px rgba(66,214,168,.38),
-            0 7px 20px rgba(0,0,0,.3);
+@keyframes pageReveal {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
     }
 }
 
-@keyframes profileRotate{
-    to{transform:rotate(360deg)}
+/* ================= SEARCH ================= */
+
+.search-wrapper {
+    width: 100%;
+    position: relative;
+    margin-bottom: 22px;
 }
 
-.brand-name{
-    font-size:22px;
-    font-weight:900;
-    letter-spacing:-1px;
+.search-wrapper::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    border-radius: 50px;
+    background: linear-gradient(120deg,#2563eb,#7c3aed,#ec4899);
+    opacity: 0;
+    transition: opacity .35s ease;
+    z-index: 0;
 }
 
-.brand-name span{
-    color:var(--mint);
-    text-shadow:0 0 18px rgba(154,255,223,.24);
+.search-wrapper:focus-within::before {
+    opacity: 1;
 }
 
-.header-icon{
-    width:43px;
-    height:43px;
-    display:grid;
-    place-items:center;
-    border-radius:13px;
-    border:1px solid var(--border);
-    background:var(--panel);
-    color:var(--mint);
-    transition:.3s var(--ease);
+.search-icon {
+    position: absolute;
+    left: 19px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--sub);
+    font-size: .95rem;
+    z-index: 2;
+    pointer-events: none;
+    transition: .3s ease;
 }
 
-.header-icon:hover{
-    background:rgba(154,255,223,.13);
-    transform:rotate(8deg) scale(1.06);
-    box-shadow:0 0 20px rgba(66,214,168,.16);
+.search-wrapper:focus-within .search-icon {
+    color: var(--blue);
+    transform: translateY(-50%) scale(1.12);
 }
 
-/* MAIN */
-
-.main{
-    width:100%;
-    max-width:1500px;
-    margin:auto;
-    padding:20px 30px 45px;
+.search-bar {
+    width: 100%;
+    background: white;
+    border: 1.5px solid var(--border);
+    color: var(--text);
+    padding: 16px 48px;
+    border-radius: 50px;
+    outline: none;
+    font-size: .95rem;
+    font-weight: 500;
+    position: relative;
+    z-index: 1;
+    box-shadow: var(--shadow);
+    transition: .3s ease;
 }
 
-/* TELEGRAM */
-
-.telegram-card{
-    position:relative;
-    max-width:850px;
-    margin:5px auto 27px;
-    padding:19px 22px;
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    gap:17px;
-    overflow:hidden;
-    border-radius:23px;
-    background:
-        radial-gradient(circle at 100% 0%,rgba(83,220,173,.15),transparent 48%),
-        linear-gradient(120deg,rgba(17,80,65,.78),rgba(12,43,35,.84));
-    border:1px solid rgba(154,255,223,.20);
-    box-shadow:var(--shadow);
-    transition:.35s var(--ease);
+.search-bar::placeholder {
+    color: #94a3b8;
 }
 
-.telegram-card:hover{
-    border-color:rgba(154,255,223,.42);
-    transform:translateY(-3px);
-    box-shadow:0 18px 40px rgba(0,0,0,.3),0 0 20px rgba(66,214,168,.08);
+.search-bar:focus {
+    border-color: transparent;
+    box-shadow: 0 8px 25px rgba(37,99,235,.12);
 }
 
-.telegram-art{
-    width:65px;
-    height:65px;
-    flex-shrink:0;
-    display:grid;
-    place-items:center;
-    border-radius:19px;
-    background:linear-gradient(145deg,#9affdf,#42d6a8);
-    box-shadow:0 8px 25px rgba(60,215,160,.20);
-    transition:transform .35s var(--ease);
+.search-clear {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%) scale(.8);
+    background: #ef4444;
+    color: white;
+    border: none;
+    width: 27px;
+    height: 27px;
+    border-radius: 50%;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: .7rem;
+    z-index: 2;
 }
 
-.telegram-card:hover .telegram-art{
-    transform:rotate(-7deg) scale(1.05);
+.search-clear.visible {
+    display: flex;
+    transform: translateY(-50%) scale(1);
 }
 
-.telegram-art svg{
-    width:37px;
-    height:37px;
-    color:#063024;
+/* ================= SECTION HEADER ================= */
+
+.section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 4px 4px 13px;
 }
 
-.telegram-info{
-    flex:1;
+.section-title {
+    font-size: 1rem;
+    font-weight: 850;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 8px;
 }
 
-.telegram-info h3{
-    font-size:16px;
-    font-weight:900;
+.section-title i {
+    color: #f59e0b;
 }
 
-.telegram-button{
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    gap:8px;
-    padding:13px 19px;
-    border:1px solid rgba(180,255,225,.3);
-    border-radius:13px;
-    background:linear-gradient(120deg,#a8ffe0,#4bd9a8);
-    color:#06251b;
-    text-decoration:none;
-    font-size:11px;
-    font-weight:900;
-    box-shadow:0 8px 25px rgba(39,200,140,.18);
-    transition:transform .3s var(--ease),filter .3s,box-shadow .3s;
+.section-count {
+    font-size: .75rem;
+    font-weight: 700;
+    color: #64748b;
+    background: white;
+    padding: 5px 12px;
+    border-radius: 50px;
+    border: 1px solid var(--border);
 }
 
-.telegram-button:hover{
-    transform:translateY(-3px) scale(1.03);
-    filter:brightness(1.08);
-    box-shadow:0 10px 28px rgba(66,214,168,.3);
+/* ================= TRENDING ================= */
+
+.trending-section {
+    margin-bottom: 24px;
 }
 
-.telegram-button:active{
-    transform:scale(.94);
+.trending-scroll {
+    display: flex;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 5px 2px 13px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    cursor: grab;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: pan-y;
+    scroll-behavior: auto;
 }
 
-.telegram-button svg{
-    width:17px;
-    height:17px;
+.trending-scroll::-webkit-scrollbar {
+    display: none;
 }
 
-/* SEARCH */
-
-.search-wrapper{
-    max-width:720px;
-    margin:0 auto 48px;
-    position:relative;
+.trending-scroll.dragging {
+    cursor: grabbing;
 }
 
-.search-box{
-    width:100%;
-    height:62px;
-    padding:0 55px;
-    outline:none;
-    color:var(--text);
-    font-size:14px;
-    border-radius:19px;
-    background:rgba(164,255,218,.065);
-    border:1px solid rgba(164,255,218,.18);
-    appearance:none;
-    box-shadow:0 10px 30px rgba(0,0,0,.15);
-    transition:border-color .3s,background .3s,box-shadow .3s;
+.trending-card {
+    flex: 0 0 190px;
+    margin-right: 13px;
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    -webkit-user-drag: none;
 }
 
-.search-box:focus{
-    border-color:var(--mint);
-    background:rgba(164,255,218,.09);
-    box-shadow:0 0 0 4px rgba(90,230,180,.08);
+.trending-image-wrap {
+    width: 190px;
+    height: 175px;
+    border-radius: 16px;
+    overflow: hidden;
+    position: relative;
+
+    /* GLASSMORPHISM */
+
+    background: rgba(255, 255, 255, 0.33);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(5.5px);
+    -webkit-backdrop-filter: blur(5.5px);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+
+    transition: transform .4s cubic-bezier(.2,.8,.2,1),
+                box-shadow .4s ease;
 }
 
-.search-box::placeholder{
-    color:#86aa9a;
+.trending-card:hover .trending-image-wrap {
+    transform: translateY(-4px);
+    box-shadow: 0 13px 28px rgba(37,99,235,.15);
 }
 
-.search-box::-webkit-search-cancel-button{
-    display:none;
+.trending-card:active .trending-image-wrap {
+    transform: scale(.97);
 }
 
-.search-icon{
-    position:absolute;
-    left:19px;
-    top:50%;
-    transform:translateY(-50%);
-    color:var(--mint);
-    pointer-events:none;
+.trending-image-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .55s cubic-bezier(.2,.8,.2,1);
+    pointer-events: none;
+    -webkit-user-drag: none;
 }
 
-.clear-search{
-    position:absolute;
-    right:14px;
-    top:50%;
-    transform:translateY(-50%);
-    width:32px;
-    height:32px;
-    display:none;
-    place-items:center;
-    border-radius:10px;
-    background:rgba(154,255,223,.09);
-    border:1px solid var(--border);
-    color:var(--mint);
-    transition:.25s;
+.trending-card:hover .trending-image-wrap img {
+    transform: scale(1.07);
 }
 
-.clear-search:hover{
-    background:rgba(154,255,223,.2);
-    transform:translateY(-50%) scale(1.08);
+.trending-type-badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 11px;
+    border-radius: 50px;
+    font-size: .65rem;
+    font-weight: 850;
+    letter-spacing: .6px;
+    color: #ffffff;
+    background: rgba(37,99,235,.78);
+    border: 1px solid rgba(255,255,255,.35);
+    box-shadow: 0 4px 12px rgba(0,0,0,.15);
+    backdrop-filter: blur(10px);
 }
 
-.clear-search:active{
-    transform:translateY(-50%) scale(.9);
+.trending-type-badge.file {
+    background: rgba(5,150,105,.85);
 }
 
-.clear-search.visible{
-    display:grid;
+.trending-type-badge svg {
+    width: 14px;
+    height: 14px;
+    stroke: white;
+    fill: none;
 }
 
-/* SECTIONS */
-
-.section{
-    margin-bottom:48px;
+.trending-badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: rgba(15,23,42,.68);
+    color: white;
+    font-size: .7rem;
+    font-weight: 750;
+    padding: 5px 9px;
+    border-radius: 50px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    border: 1px solid rgba(255,255,255,.25);
+    backdrop-filter: blur(8px);
 }
 
-.section-header{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    margin-bottom:22px;
+.trending-badge svg {
+    width: 13px;
+    height: 13px;
+    stroke: white;
 }
 
-.section-title{
-    display:flex;
-    align-items:center;
-    gap:12px;
-    font-size:20px;
-    font-weight:850;
-    letter-spacing:-.5px;
+.trending-title {
+    font-size: .87rem;
+    font-weight: 750;
+    color: var(--text);
+    margin-top: 9px;
+    padding: 0 3px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
-.section-title svg{
-    color:var(--mint);
+/* ================= GALLERY ================= */
+
+.gallery-container {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 11px;
+    width: 100%;
 }
 
-.section-count{
-    padding:8px 14px;
-    border-radius:11px;
-    color:var(--mint);
-    background:rgba(154,255,223,.07);
-    border:1px solid var(--border);
-    font-size:11px;
-    font-weight:800;
+.card {
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+    text-decoration: none;
+
+    /* GLASSMORPHISM */
+
+    background: rgba(255, 255, 255, 0.33);
+    border-radius: 16px;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(5.5px);
+    -webkit-backdrop-filter: blur(5.5px);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+
+    padding: 8px;
+    transition: transform .4s cubic-bezier(.2,.8,.2,1),
+                box-shadow .4s ease,
+                border-color .3s ease;
+    min-width: 0;
 }
 
-/* TRENDING */
-
-.trending-viewport{
-    width:100%;
-    overflow:hidden;
-    padding:5px 0 18px;
-    position:relative;
-    mask-image:linear-gradient(90deg,transparent,black 2%,black 98%,transparent);
-    -webkit-mask-image:linear-gradient(90deg,transparent,black 2%,black 98%,transparent);
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--premium-shadow);
+    border-color: #c7d8ff;
 }
 
-.trending-track{
-    display:flex;
-    width:max-content;
-    gap:0;
-    animation:infiniteTrending var(--speed,40s) linear infinite;
-    will-change:transform;
+.card:active {
+    transform: scale(.975);
 }
 
-.trending-track:hover{
-    animation-play-state:paused;
+.image-container {
+    width: 100%;
+    height: 190px;
+    border-radius: 15px;
+    overflow: hidden;
+    background: #e2e8f0;
+    margin-bottom: 9px;
+    position: relative;
 }
 
-.trending-group{
-    display:flex;
-    align-items:flex-start;
-    flex-shrink:0;
-    gap:19px;
-    padding-right:19px;
+.image-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .55s cubic-bezier(.2,.8,.2,1);
 }
 
-@keyframes infiniteTrending{
-    from{transform:translateX(0)}
-    to{transform:translateX(-50%)}
+.card:hover .image-container img {
+    transform: scale(1.055);
 }
 
-.trending-card{
-    width:165px;
-    flex-shrink:0;
-    cursor:pointer;
-    transition:transform .3s var(--ease);
+/* ================= PREMIUM SVG BADGES ================= */
+
+.card-type-badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 11px;
+    border-radius: 50px;
+    font-size: .66rem;
+    font-weight: 850;
+    letter-spacing: .6px;
+
+    /* Changed text color */
+
+    color: #ffffff;
+
+    background: rgba(37,99,235,.85);
+    border: 1px solid rgba(255,255,255,.35);
+    box-shadow: 0 5px 15px rgba(0,0,0,.15);
+    backdrop-filter: blur(10px);
+    z-index: 3;
 }
 
-.trending-card:hover{
-    transform:translateY(-5px);
+.card-type-badge.file {
+    background: rgba(5,150,105,.88);
 }
 
-.trending-image{
-    width:165px;
-    height:165px;
-    overflow:hidden;
-    border-radius:20px;
-    background:#102c24;
-    border:1px solid var(--border);
-    box-shadow:var(--shadow);
+.card-type-badge svg {
+    width: 15px;
+    height: 15px;
+    fill: none;
+    stroke: white;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
 }
 
-.trending-image img{
-    width:100%;
-    height:100%;
-    object-fit:cover;
-    transition:transform .5s var(--ease);
+.card-title {
+    font-size: .85rem;
+    font-weight: 700;
+    color: var(--text);
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    padding: 0 4px 3px;
 }
 
-.trending-card:hover img{
-    transform:scale(1.07);
+/* ================= BOTTOM NAV ================= */
+
+.bottom-nav {
+    position: fixed;
+    bottom: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 9998;
+    width: calc(100% - 20px);
+    max-width: 460px;
 }
 
-.trending-info{
-    padding:12px 4px 0;
+.bottom-nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 7px;
+    background: rgba(255,255,255,.88);
+    border: 1px solid rgba(226,232,240,.95);
+    border-radius: 50px;
+    box-shadow: 0 8px 32px rgba(31,38,135,.13);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
 }
 
-.trending-info h3{
-    font-size:12px;
-    line-height:1.6;
-    font-weight:750;
-    white-space:nowrap;
-    overflow:hidden;
-    text-overflow:ellipsis;
+.bottom-nav-item {
+    flex: 1;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    background: transparent;
+    border: 1px solid transparent;
+    color: var(--sub);
+    font-size: .85rem;
+    font-weight: 750;
+    cursor: pointer;
+    padding: 11px 8px;
+    border-radius: 50px;
+    transition: .3s ease;
+    white-space: nowrap;
+    min-width: 0;
 }
 
-/* GALLERY */
-
-.gallery{
-    display:grid;
-    grid-template-columns:repeat(2,minmax(0,1fr));
-    gap:20px;
+.nav-icon-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
 }
 
-.card{
-    min-width:0;
-    padding:9px;
-    display:flex;
-    flex-direction:column;
-    overflow:hidden;
-    cursor:pointer;
-    border-radius:22px;
-    background:linear-gradient(145deg,rgba(182,255,225,.11),rgba(107,218,170,.035) 55%,rgba(255,255,255,.025));
-    border:1px solid rgba(186,255,224,.14);
-    box-shadow:var(--shadow);
-    transition:transform .3s var(--ease),border-color .3s,box-shadow .3s;
-    animation:cardAppear .45s var(--ease) both;
+.bottom-nav-item i {
+    font-size: 1.05rem;
 }
 
-@keyframes cardAppear{
-    from{
-        opacity:0;
-        transform:translateY(12px);
+.nav-label {
+    display: block;
+    line-height: 1;
+    font-size: .82rem;
+}
+
+.bottom-nav-item.active {
+    color: var(--blue);
+    background: #eff6ff;
+    border-color: #dbeafe;
+}
+
+.bottom-nav-item.active i {
+    color: var(--blue);
+}
+
+/* ================= ADS ================= */
+
+.bottom-sticky-ad {
+    position: fixed;
+    bottom: 84px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: calc(100% - 24px);
+    max-width: 440px;
+    background: white;
+    border: 1px solid var(--border);
+    padding: 10px 16px;
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 9997;
+    border-radius: 20px;
+    box-shadow: 0 -4px 20px rgba(0,0,0,.09);
+}
+
+.ad-bottom-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    overflow: hidden;
+}
+
+.ad-bottom-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 11px;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.ad-bottom-details {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.ad-bottom-title {
+    font-size: .95rem;
+    font-weight: 800;
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.ad-bottom-sub {
+    font-size: .75rem;
+    color: var(--sub);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.ad-bottom-open-btn {
+    background: #1a73e8;
+    color: white;
+    padding: 9px 22px;
+    border-radius: 50px;
+    font-size: .85rem;
+    font-weight: 750;
+    text-decoration: none;
+    flex-shrink: 0;
+}
+
+/* ================= DESKTOP ================= */
+
+.desktop-sidebar {
+    display: none !important;
+}
+
+.desktop-topbar {
+    display: none !important;
+}
+
+.desktop-main-wrap {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.desktop-content {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+@media (min-width: 900px) {
+
+    body {
+        padding: 0 !important;
+        margin: 0 !important;
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: stretch !important;
+        min-height: 100vh !important;
+        overflow-x: hidden;
     }
-    to{
-        opacity:1;
-        transform:translateY(0);
+
+    .desktop-sidebar {
+        display: flex !important;
+        flex-direction: column;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 250px;
+        height: 100vh;
+        background: white;
+        border-right: 1px solid var(--border);
+        padding: 24px 16px;
+        gap: 7px;
+        z-index: 200;
     }
-}
 
-.card:hover{
-    transform:translateY(-5px);
-    border-color:rgba(154,255,223,.42);
-    box-shadow:0 18px 40px rgba(0,0,0,.3),0 0 18px rgba(83,223,170,.07);
-}
-
-.card:active{
-    transform:scale(.975);
-}
-
-.card-image{
-    width:100%;
-    height:210px;
-    position:relative;
-    overflow:hidden;
-    border-radius:15px;
-    background:#102a23;
-}
-
-.card-image img{
-    width:100%;
-    height:100%;
-    display:block;
-    object-fit:cover;
-    transition:transform .5s var(--ease);
-}
-
-.card:hover .card-image img{
-    transform:scale(1.06);
-}
-
-.card-type{
-    position:absolute;
-    top:11px;
-    left:11px;
-    padding:8px 11px;
-    border-radius:10px;
-    background:rgba(4,24,19,.82);
-    border:1px solid rgba(186,255,224,.2);
-    color:var(--mint);
-    font-size:9px;
-    font-weight:900;
-    letter-spacing:1px;
-}
-
-.card-content{
-    padding:14px 6px 9px;
-}
-
-.card-title{
-    font-size:13px;
-    font-weight:750;
-    line-height:1.7;
-    min-height:44px;
-    display:-webkit-box;
-    -webkit-line-clamp:2;
-    -webkit-box-orient:vertical;
-    overflow:hidden;
-}
-
-/* EMPTY STATE */
-
-.state-box{
-    grid-column:1/-1;
-    padding:45px 15px;
-    text-align:center;
-    border-radius:19px;
-    background:var(--panel);
-    border:1px solid var(--border);
-    color:var(--muted);
-    font-size:13px;
-    line-height:1.8;
-}
-
-.loader{
-    width:33px;
-    height:33px;
-    margin:0 auto 15px;
-    border-radius:50%;
-    border:3px solid rgba(154,255,223,.12);
-    border-top-color:var(--mint);
-    animation:spin .8s linear infinite;
-}
-
-@keyframes spin{
-    to{transform:rotate(360deg)}
-}
-
-/* DETAIL PAGE */
-
-.detail-view{
-    display:none;
-    opacity:0;
-}
-
-.detail-view.active{
-    display:block;
-    animation:detailEnter .45s var(--ease) forwards;
-}
-
-@keyframes detailEnter{
-    from{
-        opacity:0;
-        transform:translateY(15px);
+    .sidebar-brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 4px 8px 20px;
+        margin-bottom: 8px;
+        border-bottom: 1px solid var(--border);
+        text-decoration: none;
     }
-    to{
-        opacity:1;
-        transform:translateY(0);
+
+    .sidebar-brand-logo {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        overflow: hidden;
+        background: #eef2ff;
+        flex-shrink: 0;
     }
-}
 
-.back-button{
-    display:inline-flex;
-    align-items:center;
-    gap:10px;
-    padding:12px 17px;
-    border-radius:13px;
-    color:var(--mint);
-    font-size:12px;
-    font-weight:800;
-    background:var(--panel);
-    border:1px solid var(--border);
-    margin-bottom:26px;
-    transition:.3s var(--ease);
-}
-
-.back-button:hover{
-    background:rgba(154,255,223,.13);
-    transform:translateX(-4px);
-}
-
-.back-button:active{
-    transform:scale(.95);
-}
-
-.detail-card{
-    max-width:1050px;
-    margin:auto;
-    padding:15px;
-    border-radius:27px;
-    background:linear-gradient(145deg,rgba(182,255,225,.12),rgba(107,218,170,.035));
-    border:1px solid rgba(186,255,224,.16);
-    box-shadow:0 22px 65px rgba(0,0,0,.28);
-}
-
-.detail-image-wrapper{
-    width:100%;
-    height:430px;
-    position:relative;
-    overflow:hidden;
-    border-radius:20px;
-    background:#102a23;
-}
-
-.detail-image{
-    width:100%;
-    height:100%;
-    display:block;
-    object-fit:cover;
-}
-
-.image-overlay{
-    position:absolute;
-    inset:45% 0 0;
-    background:linear-gradient(transparent,rgba(3,20,15,.55));
-    pointer-events:none;
-}
-
-.detail-content{
-    padding:30px 16px 20px;
-}
-
-.detail-topline{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    gap:12px;
-    flex-wrap:wrap;
-}
-
-.detail-type{
-    display:inline-flex;
-    align-items:center;
-    gap:8px;
-    padding:9px 14px;
-    border-radius:11px;
-    color:var(--mint);
-    background:rgba(154,255,223,.09);
-    border:1px solid var(--border);
-    font-size:10px;
-    font-weight:900;
-    letter-spacing:1px;
-}
-
-.detail-type svg{
-    width:16px;
-    height:16px;
-}
-
-.detail-title{
-    font-size:clamp(26px,4vw,39px);
-    font-weight:900;
-    line-height:1.3;
-    margin-top:20px;
-    letter-spacing:-1.1px;
-}
-
-.detail-description{
-    margin-top:15px;
-    color:var(--muted);
-    font-size:13px;
-    line-height:2;
-    white-space:pre-wrap;
-}
-
-.detail-meta{
-    display:flex;
-    flex-wrap:wrap;
-    gap:10px;
-    margin-top:22px;
-}
-
-.meta-item{
-    display:flex;
-    align-items:center;
-    gap:9px;
-    padding:11px 14px;
-    border-radius:12px;
-    color:#b7ddca;
-    font-size:11px;
-    background:rgba(154,255,223,.055);
-    border:1px solid var(--border);
-}
-
-.meta-item svg{
-    width:16px;
-    height:16px;
-    color:var(--mint);
-}
-
-/* PROMPT SECTION */
-
-.prompt-section{
-    margin-top:34px;
-    padding:23px;
-    border-radius:20px;
-    background:rgba(0,0,0,.19);
-    border:1px solid rgba(154,255,223,.12);
-}
-
-.prompt-heading{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    gap:12px;
-    margin-bottom:17px;
-}
-
-.prompt-heading h3{
-    display:flex;
-    align-items:center;
-    gap:11px;
-    font-size:16px;
-    font-weight:850;
-}
-
-.prompt-heading svg{
-    color:var(--mint);
-}
-
-.prompt-label{
-    color:var(--muted);
-    font-size:10px;
-    font-weight:700;
-    letter-spacing:1px;
-}
-
-/* PROMPT EXPAND */
-
-.prompt-box{
-    width:100%;
-    max-height:210px;
-    overflow:hidden;
-    padding:21px;
-    border-radius:15px;
-    background:rgba(0,0,0,.29);
-    border:1px solid rgba(154,255,223,.13);
-    color:#cef7e5;
-    font-size:12px;
-    line-height:2;
-    white-space:pre-wrap;
-    overflow-wrap:anywhere;
-    font-family:Inter,sans-serif;
-    position:relative;
-    transition:max-height .5s var(--ease);
-}
-
-.prompt-box.collapsed::after{
-    content:"";
-    position:absolute;
-    bottom:0;
-    left:0;
-    right:0;
-    height:95px;
-    background:linear-gradient(transparent,rgba(5,24,18,.98));
-    pointer-events:none;
-    opacity:1;
-    transition:opacity .3s ease;
-}
-
-.prompt-box.expanded{
-    max-height:100000px;
-}
-
-.prompt-box.expanded::after{
-    opacity:0;
-}
-
-.more-button{
-    display:none;
-    width:100%;
-    padding:14px;
-    margin-top:12px;
-    border:1px solid rgba(154,255,223,.20);
-    border-radius:13px;
-    color:var(--mint);
-    background:linear-gradient(120deg,rgba(154,255,223,.10),rgba(66,214,168,.04));
-    font-size:11px;
-    font-weight:850;
-    align-items:center;
-    justify-content:center;
-    gap:10px;
-    transition:background .3s ease,border-color .3s ease,transform .25s;
-}
-
-.more-button:hover{
-    background:rgba(154,255,223,.16);
-    border-color:rgba(154,255,223,.45);
-}
-
-.more-button:active{
-    transform:scale(.97);
-}
-
-.more-button svg{
-    width:19px;
-    height:19px;
-    stroke:currentColor;
-    fill:none;
-    stroke-width:2;
-    stroke-linecap:round;
-    stroke-linejoin:round;
-    transition:transform .4s var(--ease);
-}
-
-.more-button.expanded svg{
-    transform:rotate(180deg);
-}
-
-/* ACTION BUTTONS */
-
-.detail-actions{
-    margin-top:19px;
-    width:100%;
-}
-
-.action-button{
-    width:100%;
-    min-height:66px;
-    padding:18px 22px;
-    border-radius:15px;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    gap:13px;
-    font-size:14px;
-    font-weight:900;
-    letter-spacing:.2px;
-    position:relative;
-    overflow:hidden;
-    border:1px solid rgba(180,255,225,.4);
-    background:linear-gradient(120deg,#a8ffe0,#4bd9a8);
-    color:#06251b;
-    box-shadow:0 8px 25px rgba(60,215,160,.17);
-    transition:filter .25s,box-shadow .25s;
-}
-
-.action-button::before{
-    content:"";
-    position:absolute;
-    inset:0;
-    background:linear-gradient(110deg,transparent 25%,rgba(255,255,255,.24) 50%,transparent 75%);
-    transform:translateX(-120%);
-    transition:transform .65s ease;
-    pointer-events:none;
-}
-
-.action-button:hover::before{
-    transform:translateX(120%);
-}
-
-.action-button:hover{
-    filter:brightness(1.07);
-    box-shadow:0 12px 32px rgba(60,215,160,.28);
-}
-
-.action-button:active{
-    filter:brightness(.96);
-    transform:scale(.985);
-}
-
-.action-button svg{
-    width:23px;
-    height:23px;
-    position:relative;
-    z-index:1;
-}
-
-.action-button span{
-    position:relative;
-    z-index:1;
-}
-
-.copy-button,
-.download-button{
-    background:linear-gradient(120deg,#a8ffe0,#4bd9a8);
-    color:#06251b;
-}
-
-/* PRESET DOWNLOAD */
-
-.preset-download-area{
-    margin-top:28px;
-}
-
-.preset-download-area .action-button{
-    min-height:72px;
-    font-size:15px;
-    border-radius:17px;
-}
-
-/* FOOTER */
-
-.footer{
-    padding:25px 15px;
-    text-align:center;
-    color:var(--muted);
-    font-size:10px;
-    letter-spacing:1px;
-}
-
-/* BOTTOM NAV */
-
-.bottom-nav{
-    position:fixed;
-    z-index:50;
-    bottom:15px;
-    left:50%;
-    transform:translateX(-50%);
-    width:min(440px,calc(100% - 28px));
-    height:75px;
-    padding:8px;
-    display:grid;
-    grid-template-columns:repeat(3,1fr);
-    gap:7px;
-    border-radius:23px;
-    background:rgba(5,28,22,.95);
-    border:1px solid rgba(154,255,223,.19);
-    box-shadow:0 12px 40px rgba(0,0,0,.4);
-    transition:opacity .3s ease,transform .3s var(--ease),visibility .3s;
-}
-
-.nav-item{
-    position:relative;
-    display:flex;
-    flex-direction:column;
-    justify-content:center;
-    align-items:center;
-    gap:5px;
-    border:0;
-    border-radius:16px;
-    background:transparent;
-    color:#87a99a;
-    font-size:10px;
-    font-weight:800;
-    transition:color .25s ease,background .25s ease,transform .25s var(--ease);
-}
-
-.nav-item svg{
-    width:23px;
-    height:23px;
-    stroke-width:1.8;
-    transition:transform .3s var(--ease);
-}
-
-.nav-item:hover{
-    color:var(--mint);
-    background:rgba(154,255,223,.07);
-    transform:translateY(-2px);
-}
-
-.nav-item:active{
-    transform:scale(.92);
-}
-
-.nav-item.active{
-    color:var(--mint);
-    background:linear-gradient(145deg,rgba(154,255,223,.15),rgba(66,214,168,.055));
-}
-
-.nav-item.active svg{
-    filter:drop-shadow(0 0 6px rgba(154,255,223,.4));
-    transform:translateY(-2px);
-}
-
-.nav-item::after{
-    display:none !important;
-    content:none !important;
-}
-
-.bottom-nav.hidden,
-body.search-focused .bottom-nav{
-    opacity:0;
-    visibility:hidden;
-    pointer-events:none;
-    transform:translate(-50%,35px);
-}
-
-/* TOAST */
-
-.toast{
-    position:fixed;
-    left:50%;
-    bottom:105px;
-    transform:translate(-50%,20px) scale(.95);
-    padding:14px 21px;
-    background:#a1ffe0;
-    color:#06251b;
-    border-radius:13px;
-    font-size:12px;
-    font-weight:850;
-    box-shadow:0 8px 25px rgba(0,0,0,.3);
-    opacity:0;
-    pointer-events:none;
-    transition:.35s var(--ease);
-    z-index:100;
-    white-space:nowrap;
-}
-
-.toast.show{
-    opacity:1;
-    transform:translate(-50%,0) scale(1);
-}
-
-/* RESPONSIVE */
-
-@media(min-width:650px){
-    .gallery{
-        grid-template-columns:repeat(3,minmax(0,1fr));
+    .sidebar-brand-logo img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
     }
-    .card-image{height:220px}
-}
 
-@media(min-width:1000px){
-    .gallery{
-        grid-template-columns:repeat(4,minmax(0,1fr));
-        gap:23px;
+    .sidebar-brand-name {
+        font-size: 1.2rem;
+        font-weight: 850;
+        color: var(--text);
     }
-    .card-image{height:230px}
-}
 
-@media(min-width:1400px){
-    .gallery{
-        grid-template-columns:repeat(5,minmax(0,1fr));
+    .sidebar-nav-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 13px 16px;
+        border-radius: 13px;
+        font-size: .92rem;
+        font-weight: 650;
+        color: var(--sub);
+        cursor: pointer;
+        background: transparent;
+        border: 1px solid transparent;
+        width: 100%;
+        text-align: left;
+        transition: .3s ease;
+    }
+
+    .sidebar-nav-item:hover {
+        background: #f8fafc;
+        color: var(--text);
+    }
+
+    .sidebar-nav-item.active {
+        background: #eff6ff;
+        color: var(--blue);
+        border-color: #dbeafe;
+    }
+
+    .sidebar-divider {
+        height: 1px;
+        background: var(--border);
+        margin: 10px 0;
+    }
+
+    .sidebar-tg-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        padding: 13px 16px;
+        border-radius: 13px;
+        font-size: .92rem;
+        font-weight: 750;
+        color: white;
+        background: #24a1de;
+        text-decoration: none;
+        width: 100%;
+        margin-top: auto;
+    }
+
+    .bottom-nav,
+    .top-navbar {
+        display: none !important;
+    }
+
+    .search-wrapper {
+        display: none !important;
+    }
+
+    .bottom-sticky-ad {
+        left: 250px !important;
+        width: calc(100% - 250px) !important;
+        max-width: none !important;
+        bottom: 0 !important;
+        border-radius: 0 !important;
+    }
+
+    .desktop-main-wrap {
+        margin-left: 250px !important;
+        width: calc(100% - 250px) !important;
+        min-height: 100vh;
+        display: flex !important;
+        flex-direction: column !important;
+        flex: 1;
+    }
+
+    .desktop-topbar {
+        display: flex !important;
+        align-items: center;
+        justify-content: space-between;
+        padding: 16px 40px;
+        background: white;
+        border-bottom: 1px solid var(--border);
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        width: 100%;
+    }
+
+    .desktop-topbar-title {
+        font-size: 1.2rem;
+        font-weight: 850;
+        color: var(--text);
+    }
+
+    .desktop-topbar-search {
+        width: 380px;
+        position: relative;
+    }
+
+    .desktop-topbar-search input {
+        width: 100%;
+        background: #f8fafc;
+        border: 1.5px solid var(--border);
+        color: var(--text);
+        padding: 12px 18px 12px 42px;
+        border-radius: 50px;
+        outline: none;
+        font-size: .9rem;
+        transition: .3s ease;
+    }
+
+    .desktop-topbar-search input:focus {
+        border-color: #93c5fd;
+        background: white;
+    }
+
+    .desktop-topbar-search i {
+        position: absolute;
+        left: 15px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--sub);
+    }
+
+    .desktop-content {
+        padding: 30px 40px 40px !important;
+        flex: 1;
+        width: 100%;
+        max-width: 1500px;
+        margin: 0 auto;
+        display: block !important;
+    }
+
+    #mainView,
+    .page-view {
+        max-width: 100% !important;
+        width: 100% !important;
+    }
+
+    .gallery-container {
+        grid-template-columns: repeat(3,1fr) !important;
+        gap: 19px !important;
+    }
+
+    .image-container {
+        height: 235px !important;
+    }
+
+    .trending-card {
+        flex: 0 0 220px;
+        margin-right: 17px;
+    }
+
+    .trending-image-wrap {
+        width: 220px;
+        height: 190px;
     }
 }
 
-@media(max-width:600px){
-    .header{padding:16px}
-    .main{padding:14px 13px 35px}
-    .brand-name{font-size:20px}
-
-    .brand-icon{
-        width:45px;
-        height:45px;
+@media (min-width: 1200px) {
+    .gallery-container {
+        grid-template-columns: repeat(4,1fr) !important;
+        gap: 21px !important;
     }
 
-    .telegram-card{
-        padding:15px;
-        gap:12px;
-        border-radius:19px;
-    }
-
-    .telegram-art{
-        width:53px;
-        height:53px;
-        border-radius:16px;
-    }
-
-    .telegram-art svg{
-        width:31px;
-        height:31px;
-    }
-
-    .telegram-info h3{font-size:12px}
-
-    .telegram-button{
-        padding:11px 12px;
-        font-size:10px;
-    }
-
-    .telegram-button svg{
-        width:14px;
-        height:14px;
-    }
-
-    .search-wrapper{margin:15px auto 36px}
-    .search-box{height:56px}
-    .section-title{font-size:17px}
-
-    .gallery{gap:11px}
-
-    .card{
-        padding:7px;
-        border-radius:16px;
-    }
-
-    .card-image{
-        height:150px;
-        border-radius:11px;
-    }
-
-    .card-content{padding:10px 4px 7px}
-
-    .card-title{
-        font-size:11px;
-        min-height:37px;
-    }
-
-    .trending-card,
-    .trending-image{
-        width:130px;
-    }
-
-    .trending-image{height:130px}
-    .trending-group{gap:14px;padding-right:14px}
-
-    .detail-card{
-        padding:8px;
-        border-radius:19px;
-    }
-
-    .detail-image-wrapper{
-        height:245px;
-        border-radius:13px;
-    }
-
-    .detail-content{padding:20px 7px 10px}
-    .detail-title{font-size:25px}
-
-    .prompt-section{
-        padding:13px;
-        margin-top:25px;
-    }
-
-    .prompt-box{
-        padding:15px;
-        font-size:11px;
-        line-height:1.9;
-    }
-
-    .action-button{
-        min-height:63px;
-        font-size:13px;
-    }
-
-    .detail-meta{gap:7px}
-
-    .meta-item{
-        padding:9px;
-        font-size:9px;
-    }
-
-    .bottom-nav{
-        bottom:10px;
-        height:69px;
-    }
-
-    .nav-item{font-size:9px}
-
-    .nav-item svg{
-        width:21px;
-        height:21px;
+    .desktop-topbar-search {
+        width: 440px;
     }
 }
 
-@media(max-width:370px){
-    .telegram-card{flex-wrap:wrap}
-    .telegram-info{flex:1}
-    .telegram-button{width:100%}
-}
+/* ================= SMOOTH ANIMATIONS ================= */
 
-/* PERFORMANCE: REDUCED MOTION */
-
-@media(prefers-reduced-motion:reduce){
+@media (prefers-reduced-motion: reduce) {
     *,
     *::before,
-    *::after{
-        scroll-behavior:auto!important;
-        animation:none!important;
-        transition:none!important;
+    *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
     }
 }
 </style>
@@ -1293,1308 +937,1400 @@ body.search-focused .bottom-nav{
 
 <body>
 
-<div class="background-effects">
-    <div class="glow one"></div>
-    <div class="glow two"></div>
-    <div class="glow three"></div>
+<!-- POST MANAGEMENT -->
+
+<div id="postsData" style="display:none;">
+
+    <div class="post"
+         data-title="Sample AI Prompt 1"
+         data-image="https://picsum.photos/seed/iev1/500/500"
+         data-type="prompt"
+         data-link="sample-1.html"
+         data-trending="true"
+         data-date="2026-12-19"></div>
+
+    <div class="post"
+         data-title="Sample File 1"
+         data-image="https://picsum.photos/seed/iev2/500/500"
+         data-type="file"
+         data-link="sample-file-1.html"
+         data-trending="true"
+         data-date="2026-12-18"
+         data-downloads="120"></div>
+
+    <div class="post"
+         data-title="Sample AI Prompt 2"
+         data-image="https://picsum.photos/seed/iev3/500/500"
+         data-type="prompt"
+         data-link="./Details.html"
+         data-trending="false"
+         data-date="2026-12-17"></div>
+
 </div>
 
-<!-- SVG ICON LIBRARY -->
+<!-- OPTIONAL BOTTOM AD -->
 
-<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<div id="bottomAdConfig"
+     style="display:none;"
+     data-title=""
+     data-image=""
+     data-link=""
+     data-btn="OPEN">
+</div>
 
-    <symbol id="icon-spark" viewBox="0 0 24 24">
-        <path d="M12 2.5 14.7 9.3 21.5 12l-6.8 2.7-2.7 6.8-2.7-6.8L2.5 12l6.8-2.7L12 2.5Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
-        <path d="m19 2 .8 2.2L22 5l-2.2.8L19 8l-.8-2.2L16 5l2.2-.8L19 2Z" fill="none" stroke="currentColor" stroke-width="1.5"/>
-    </symbol>
+<!-- DESKTOP SIDEBAR -->
 
-    <symbol id="icon-search" viewBox="0 0 24 24">
-        <circle cx="10.8" cy="10.8" r="7.2" fill="none" stroke="currentColor" stroke-width="1.8"/>
-        <path d="m16 16 5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-    </symbol>
+<aside class="desktop-sidebar" id="desktopSidebar">
 
-    <symbol id="icon-grid" viewBox="0 0 24 24">
-        <rect x="3" y="3" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.7"/>
-        <rect x="14" y="3" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.7"/>
-        <rect x="3" y="14" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.7"/>
-        <rect x="14" y="14" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.7"/>
-    </symbol>
-
-    <symbol id="icon-fire" viewBox="0 0 24 24">
-        <path d="M12 22c4.4 0 8-3.1 8-7.5 0-2.8-1.7-5.3-4.5-7.5.3 3-1 4.3-2.3 5-1.1-4.3-3.3-7-6.2-9C7.3 7.3 4 10.2 4 14.5 4 19 7.5 22 12 22Z" fill="none" stroke="currentColor" stroke-width="1.7"/>
-    </symbol>
-
-    <symbol id="icon-copy" viewBox="0 0 24 24">
-        <rect x="8" y="8" width="13" height="13" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
-        <path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-    </symbol>
-
-    <symbol id="icon-download" viewBox="0 0 24 24">
-        <path d="M12 3v12m-5-5 5 5 5-5M4 17v3h16v-3" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
-    </symbol>
-
-    <symbol id="icon-back" viewBox="0 0 24 24">
-        <path d="m15 18-6-6 6-6M9 12h12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-    </symbol>
-
-    <symbol id="icon-clock" viewBox="0 0 24 24">
-        <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/>
-        <path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
-    </symbol>
-
-    <symbol id="icon-image" viewBox="0 0 24 24">
-        <rect x="3" y="3" width="18" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="1.7"/>
-        <circle cx="8.5" cy="8.5" r="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
-        <path d="m21 15-5-5L5 21" fill="none" stroke="currentColor" stroke-width="1.7"/>
-    </symbol>
-
-    <symbol id="icon-home" viewBox="0 0 24 24">
-        <path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
-    </symbol>
-
-    <symbol id="icon-prompt" viewBox="0 0 24 24">
-        <path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z" fill="none" stroke="currentColor" stroke-width="1.7"/>
-        <path d="m8 9 2 2-2 2m5 0h3M8 6h8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-    </symbol>
-
-    <symbol id="icon-preset" viewBox="0 0 24 24">
-        <path d="M4 5h16M4 12h16M4 19h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-        <circle cx="9" cy="5" r="2" fill="#061713" stroke="currentColor" stroke-width="1.8"/>
-        <circle cx="15" cy="12" r="2" fill="#061713" stroke="currentColor" stroke-width="1.8"/>
-        <circle cx="8" cy="19" r="2" fill="#061713" stroke="currentColor" stroke-width="1.8"/>
-    </symbol>
-
-    <symbol id="icon-telegram" viewBox="0 0 24 24">
-        <path d="m21.5 3-3.2 17.2c-.2 1.2-.9 1.5-1.9.9l-5.3-3.9-2.6 2.5c-.3.3-.5.5-1 .5l.4-5.4L18 6.1c.4-.4-.1-.6-.6-.3L5.4 13.2.2 11.6c-1.1-.3-1.1-1 .2-1.5L20 2.6c.9-.3 1.7.2 1.5.4Z" fill="currentColor" transform="translate(1 0)"/>
-    </symbol>
-
-    <symbol id="icon-chevron" viewBox="0 0 24 24">
-        <path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-    </symbol>
-
-</svg>
-
-<!-- HEADER -->
-
-<header class="header">
-    <div class="brand" id="homeBrand">
-
-        <!-- YOUR PROFILE IMAGE -->
-        <div class="brand-icon">
-            <img
-                src="https://i.ibb.co/Df1DLsTd/file-0000000008448211b5424efea8cd282d.png"
-                alt="IEV PROMPT Logo"
-            >
+    <a class="sidebar-brand" href="./">
+        <div class="sidebar-brand-logo">
+            <img src="LOGO_URL_HERE" alt="IEV Logo">
         </div>
+        <span class="sidebar-brand-name">IEV Prompt</span>
+    </a>
 
-        <div class="brand-name">IEV <span>PROMPT</span></div>
-    </div>
+    <button class="sidebar-nav-item active"
+            id="sideNavHome"
+            onclick="switchTab('home')">
+        <i class="fa-solid fa-house"></i>
+        Home
+    </button>
 
-    <div class="header-actions">
-        <div class="header-icon">
-            <svg><use href="#icon-grid"/></svg>
-        </div>
-    </div>
-</header>
+    <button class="sidebar-nav-item"
+            id="sideNavPrompt"
+            onclick="switchTab('prompt')">
+        <i class="fa-solid fa-robot"></i>
+        AI Prompt
+    </button>
 
-<main class="main">
+    <button class="sidebar-nav-item"
+            id="sideNavFile"
+            onclick="switchTab('file')">
+        <i class="fa-solid fa-file-arrow-down"></i>
+        File
+    </button>
 
-    <div id="homeView">
+    <div class="sidebar-divider"></div>
 
-        <div class="telegram-card">
-            <div class="telegram-art">
-                <svg viewBox="0 0 24 24">
-                    <use href="#icon-telegram"/>
-                </svg>
-            </div>
+    <a class="sidebar-tg-btn"
+       href="https://t.me/kingimran09"
+       target="_blank"
+       rel="noopener">
+        <i class="fa-brands fa-telegram"></i>
+        Telegram
+    </a>
 
-            <div class="telegram-info">
-                <h3>Join Our Telegram</h3>
-            </div>
+</aside>
 
-            <a class="telegram-button"
-               id="telegramJoin"
-               href="https://t.me/"
-               target="_blank"
-               rel="noopener noreferrer">
-                <svg><use href="#icon-telegram"/></svg>
-                Join Now
-            </a>
-        </div>
+<!-- DESKTOP MAIN -->
 
-        <div class="search-wrapper">
-            <svg class="search-icon">
-                <use href="#icon-search"/>
-            </svg>
+<div class="desktop-main-wrap" id="desktopMainWrap">
+
+    <div class="desktop-topbar" id="desktopTopbar">
+
+        <span class="desktop-topbar-title"
+              id="desktopTopbarTitle">
+            IEV Prompt
+        </span>
+
+        <div class="desktop-topbar-search">
+            <i class="fa-solid fa-magnifying-glass"></i>
 
             <input type="search"
-                   id="searchInput"
-                   class="search-box"
-                   placeholder="Search prompts and presets..."
-                   autocomplete="off">
-
-            <button class="clear-search"
-                    id="clearSearch"
-                    aria-label="Clear search"
-                    type="button">✕</button>
+                   id="desktopSearchInput"
+                   placeholder="Search prompts & files..."
+                   oninput="handleDesktopSearch(this.value)"
+                   onsearch="handleDesktopSearch(this.value)">
         </div>
-
-        <section class="section" id="trendingSection">
-            <div class="section-header">
-                <h2 class="section-title">
-                    <svg><use href="#icon-fire"/></svg>
-                    Trending Now
-                </h2>
-                <span class="section-count" id="trendingCount">0</span>
-            </div>
-
-            <div class="trending-viewport" id="trendingViewport">
-                <div class="trending-track" id="trendingTrack">
-                    <div class="state-box">Loading trending...</div>
-                </div>
-            </div>
-        </section>
-
-        <section class="section">
-            <div class="section-header">
-                <h2 class="section-title" id="contentHeading">
-                    <svg><use href="#icon-grid"/></svg>
-                    All Content
-                </h2>
-                <span class="section-count" id="contentCount">0</span>
-            </div>
-
-            <div class="gallery" id="gallery">
-                <div class="state-box">
-                    <div class="loader"></div>
-                    Loading content...
-                </div>
-            </div>
-        </section>
 
     </div>
 
-    <!-- DETAIL PAGE -->
+    <div class="desktop-content" id="desktopContent">
 
-    <section class="detail-view" id="detailView">
+        <!-- MOBILE NAVBAR -->
 
-        <button class="back-button" id="backButton">
-            <svg><use href="#icon-back"/></svg>
-            Back To Library
-        </button>
+        <nav class="top-navbar">
 
-        <div class="detail-card">
-
-            <div class="detail-image-wrapper">
-                <img class="detail-image" id="detailImage" src="" alt="">
-                <div class="image-overlay"></div>
+            <div class="navbar-logo-container">
+                <img src="LOGO_URL_HERE" alt="IEV Logo">
             </div>
 
-            <div class="detail-content">
+            <a href="./" class="navbar-brand">
+                IEV Prompt
+            </a>
 
-                <div class="detail-topline">
-                    <span class="detail-type" id="detailType">
-                        <svg><use href="#icon-spark"/></svg>
-                        AI PROMPT
-                    </span>
-                </div>
+            <a href="https://t.me/kingimran09"
+               target="_blank"
+               rel="noopener"
+               class="nav-icon-btn"
+               aria-label="Telegram">
+                <i class="fa-brands fa-telegram"></i>
+            </a>
 
-                <h1 class="detail-title" id="detailTitle">Prompt Title</h1>
+        </nav>
 
-                <p class="detail-description" id="detailDescription"></p>
+        <div id="mainView">
 
-                <div class="detail-meta" id="detailMeta"></div>
+            <!-- HOME -->
 
-                <div class="prompt-section" id="promptSection">
+            <div class="page-view active" id="pageHome">
 
-                    <div class="prompt-heading">
-                        <h3>
-                            <svg><use href="#icon-spark"/></svg>
-                            Your Prompt
-                        </h3>
-                        <span class="prompt-label">AI CONTENT</span>
-                    </div>
+                <div class="search-wrapper">
 
-                    <pre class="prompt-box collapsed" id="promptBox"></pre>
+                    <i class="fa-solid fa-magnifying-glass search-icon"></i>
 
-                    <button class="more-button"
-                            id="moreButton"
-                            type="button">
-                        <span id="moreButtonText">Show More</span>
-                        <svg><use href="#icon-chevron"/></svg>
-                    </button>
+                    <input type="search"
+                           class="search-bar"
+                           id="searchInput"
+                           placeholder="Search prompts & files...">
 
-                    <div class="detail-actions">
-                        <button class="action-button copy-button" id="actionButton" type="button">
-                            <svg><use href="#icon-copy"/></svg>
-                            <span>Copy Prompt</span>
-                        </button>
-                    </div>
+                    <button class="search-clear"
+                            id="clearHome"
+                            onclick="clearSearch('searchInput')"
+                            aria-label="Clear search">
 
-                </div>
+                        <i class="fa-solid fa-xmark"></i>
 
-                <div class="preset-download-area"
-                     id="presetDownloadArea"
-                     style="display:none">
-
-                    <button class="action-button download-button"
-                            id="presetDownloadButton"
-                            type="button">
-                        <svg><use href="#icon-download"/></svg>
-                        <span>Download Premium Preset</span>
                     </button>
 
                 </div>
 
+                <!-- TRENDING -->
+
+                <section class="trending-section"
+                         id="trendingSection"
+                         style="display:none;">
+
+                    <div class="section-header">
+
+                        <div class="section-title">
+                            <i class="fa-solid fa-fire"></i>
+                            Trending
+                        </div>
+
+                        <div class="section-count"
+                             id="trendingCount">
+                            0
+                        </div>
+
+                    </div>
+
+                    <div class="trending-scroll"
+                         id="trendingScrollBox">
+                    </div>
+
+                </section>
+
+                <!-- ALL CONTENT -->
+
+                <section class="all-content-section">
+
+                    <div class="section-header">
+
+                        <div class="section-title">
+                            <i class="fa-solid fa-layer-group"
+                               style="color:var(--blue);"></i>
+                            All Content
+                        </div>
+
+                        <div class="section-count"
+                             id="allContentCount">
+                            0
+                        </div>
+
+                    </div>
+
+                    <main class="gallery-container"
+                          id="galleryHome">
+                    </main>
+
+                </section>
+
             </div>
+
+            <!-- AI PROMPT -->
+
+            <div class="page-view" id="pageAiPrompt">
+
+                <div class="search-wrapper">
+
+                    <i class="fa-solid fa-magnifying-glass search-icon"></i>
+
+                    <input type="search"
+                           class="search-bar"
+                           id="searchPrompt"
+                           placeholder="Search AI prompts...">
+
+                    <button class="search-clear"
+                            id="clearPrompt"
+                            onclick="clearSearch('searchPrompt')"
+                            aria-label="Clear search">
+
+                        <i class="fa-solid fa-xmark"></i>
+
+                    </button>
+
+                </div>
+
+                <main class="gallery-container"
+                      id="galleryAiPrompt">
+                </main>
+
+            </div>
+
+            <!-- FILE -->
+
+            <div class="page-view" id="pageFile">
+
+                <div class="search-wrapper">
+
+                    <i class="fa-solid fa-magnifying-glass search-icon"></i>
+
+                    <input type="search"
+                           class="search-bar"
+                           id="searchFile"
+                           placeholder="Search files...">
+
+                    <button class="search-clear"
+                            id="clearFile"
+                            onclick="clearSearch('searchFile')"
+                            aria-label="Clear search">
+
+                        <i class="fa-solid fa-xmark"></i>
+
+                    </button>
+
+                </div>
+
+                <main class="gallery-container"
+                      id="galleryFile">
+                </main>
+
+            </div>
+
         </div>
-    </section>
 
-</main>
+    </div>
 
-<footer class="footer">
-    © <span id="year"></span> IEV PROMPT · MADE FOR CREATORS
-</footer>
+    <!-- BOTTOM AD -->
 
-<nav class="bottom-nav" id="bottomNav">
+    <div class="bottom-sticky-ad" id="fixedBottomAd">
 
-    <button class="nav-item active" data-filter="all">
-        <svg><use href="#icon-home"/></svg>
-        <span>Home</span>
-    </button>
+        <div class="ad-bottom-left">
 
-    <button class="nav-item" data-filter="prompt">
-        <svg><use href="#icon-prompt"/></svg>
-        <span>Prompt</span>
-    </button>
+            <img class="ad-bottom-icon"
+                 id="adIconImg"
+                 src=""
+                 alt="App Icon">
 
-    <button class="nav-item" data-filter="preset">
-        <svg><use href="#icon-preset"/></svg>
-        <span>Preset</span>
-    </button>
+            <div class="ad-bottom-details">
 
-</nav>
+                <span class="ad-bottom-title"
+                      id="adTitleText">
+                </span>
 
-<div class="toast" id="toast">Successfully completed!</div>
+                <span class="ad-bottom-sub">
+                    <i class="fa-brands fa-google-play"
+                       style="color:#01875f;"></i>
+                    Google Play
+                </span>
+
+            </div>
+
+        </div>
+
+        <a href="#"
+           id="adBtnLink"
+           target="_blank"
+           rel="noopener"
+           class="ad-bottom-open-btn">
+            OPEN
+        </a>
+
+    </div>
+
+    <!-- MOBILE BOTTOM NAV -->
+
+    <nav class="bottom-nav">
+
+        <div class="bottom-nav-inner">
+
+            <button class="bottom-nav-item active"
+                    id="navHome"
+                    onclick="switchTab('home')">
+
+                <span class="nav-icon-wrap">
+                    <i class="fa-solid fa-house"></i>
+                </span>
+
+                <span class="nav-label">Home</span>
+
+            </button>
+
+            <button class="bottom-nav-item"
+                    id="navAiPrompt"
+                    onclick="switchTab('prompt')">
+
+                <span class="nav-icon-wrap">
+                    <i class="fa-solid fa-robot"></i>
+                </span>
+
+                <span class="nav-label">AI Prompt</span>
+
+            </button>
+
+            <button class="bottom-nav-item"
+                    id="navFile"
+                    onclick="switchTab('file')">
+
+                <span class="nav-icon-wrap">
+                    <i class="fa-solid fa-file-arrow-down"></i>
+                </span>
+
+                <span class="nav-label">File</span>
+
+            </button>
+
+        </div>
+
+    </nav>
+
+</div>
 
 <script>
 
-/* CONFIGURATION */
-
-const JSON_URL =
-"https://raw.githubusercontent.com/editorimran260-lgtm/iev-prompt/refs/heads/main/data.json";
-
-const TELEGRAM_URL = "https://t.me/kingimran09";
-
-/* APPLICATION STATE */
+/* =========================================
+   IEV PROMPT MAIN SYSTEM
+========================================= */
 
 let allPrompts = [];
-let allPresets = [];
-let allItems = [];
+let allFiles = [];
+let allHomeItems = [];
+let currentTab = 'home';
 
-let currentItem = null;
-let searchQuery = "";
-let activeFilter = "all";
+/* Resolve Post Link */
 
-const $ = id => document.getElementById(id);
+function resolveLink(link, type) {
 
-const gallery = $("gallery");
-const trendingTrack = $("trendingTrack");
-const searchInput = $("searchInput");
-const clearSearch = $("clearSearch");
+    link = (link || '').trim();
 
-const homeView = $("homeView");
-const detailView = $("detailView");
-const bottomNav = $("bottomNav");
+    if (!link) return '#';
 
-$("telegramJoin").href = TELEGRAM_URL;
-
-/* HELPERS */
-
-function text(value){
-    return String(value ?? "");
-}
-
-function safeImage(value){
-    try{
-        const url = new URL(value,location.href);
-
-        if(url.protocol === "https:" || url.protocol === "http:"){
-            return url.href;
-        }
-    }catch(e){}
-
-    return "";
-}
-
-function getTimestamp(item){
-
-    const timestamp = Number(item.timestamp);
-
-    if(Number.isFinite(timestamp) && timestamp > 0){
-        return timestamp;
+    if (/^(https?:)?\/\//i.test(link) || link.includes('/')) {
+        return link;
     }
 
-    const date = new Date(item.created_at || 0).getTime();
-
-    return Number.isFinite(date) ? date : 0;
+    return (type === 'file' ? 'file/' : 'prompt/')
+        + encodeURIComponent(link);
 }
 
-function isTrending(item){
+/* Read Posts */
 
-    const value = item.trending;
+function readPosts() {
 
-    return value === true ||
-        value === 1 ||
-        (
-            typeof value === "string" &&
-            value.toLowerCase().trim() === "true"
-        );
-}
+    const nodes = document.querySelectorAll('#postsData .post');
 
-function getPrompt(item){
+    const items = [];
 
-    const fields = [
-        "prompt",
-        "content",
-        "text",
-        "full_prompt",
-        "description_prompt",
-        "prompt_text"
-    ];
+    nodes.forEach((el, order) => {
 
-    for(const field of fields){
+        const d = el.dataset;
 
-        if(typeof item[field] === "string" && item[field].trim()){
-            return item[field];
+        const rawType = (d.type || 'prompt')
+            .trim()
+            .toLowerCase();
+
+        const type =
+            (rawType === 'file' || rawType === 'preset')
+            ? 'file'
+            : 'prompt';
+
+        items.push({
+
+            order,
+
+            title: (d.title || 'Untitled').trim(),
+
+            image: (d.image || '').trim(),
+
+            type,
+
+            link: resolveLink(d.link, type),
+
+            trending:
+                String(d.trending || '').trim().toLowerCase()
+                === 'true',
+
+            date: (d.date || '').trim(),
+
+            downloads: (d.downloads || '').trim()
+
+        });
+
+    });
+
+    /* Newest to Oldest */
+
+    items.sort((a, b) => {
+
+        if (a.date && b.date && a.date !== b.date) {
+            return b.date.localeCompare(a.date);
         }
 
-    }
+        if (a.date && !b.date) return -1;
 
-    return "No prompt content available.";
+        if (!a.date && b.date) return 1;
+
+        return a.order - b.order;
+
+    });
+
+    return items;
 }
 
-function getDescription(item){
+/* Initialize */
 
-    const fields = [
-        "description",
-        "details",
-        "summary",
-        "excerpt"
-    ];
+function init() {
 
-    for(const field of fields){
+    const posts = readPosts();
 
-        if(typeof item[field] === "string" && item[field].trim()){
-            return item[field];
-        }
+    allPrompts = posts.filter(p => p.type === 'prompt');
 
+    allFiles = posts.filter(p => p.type === 'file');
+
+    allHomeItems = posts;
+
+    renderTrending(allHomeItems);
+
+    renderCards('home', allHomeItems);
+
+    document.getElementById('allContentCount').textContent =
+        allHomeItems.length;
+
+    renderCards('prompt', allPrompts);
+
+    renderCards('file', allFiles);
+
+    setupAds();
+
+    const tabParam =
+        new URLSearchParams(window.location.search).get('tab');
+
+    if (tabParam === 'prompt' || tabParam === 'file') {
+        switchTab(tabParam);
     }
 
-    return "";
 }
 
-function icon(name){
+/* =========================================
+   PREMIUM SVG ICON SYSTEM
+========================================= */
 
-    const svg = document.createElementNS(
-        "http://www.w3.org/2000/svg",
-        "svg"
-    );
+function createSVG(type) {
 
-    const use = document.createElementNS(
-        "http://www.w3.org/2000/svg",
-        "use"
-    );
+    const ns = 'http://www.w3.org/2000/svg';
 
-    use.setAttribute("href","#icon-"+name);
+    const svg = document.createElementNS(ns, 'svg');
 
-    svg.appendChild(use);
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('fill', 'none');
+    svg.setAttribute('stroke', 'currentColor');
+    svg.setAttribute('stroke-width', '1.8');
+    svg.setAttribute('stroke-linecap', 'round');
+    svg.setAttribute('stroke-linejoin', 'round');
+    svg.setAttribute('aria-hidden', 'true');
+
+    const paths = type === 'file'
+        ? [
+            ['path', {d:'M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z'}],
+            ['path', {d:'M14 2v6h6'}],
+            ['path', {d:'M12 12v6'}],
+            ['path', {d:'m9 15 3 3 3-3'}]
+        ]
+        : [
+            ['rect', {x:'3',y:'3',width:'18',height:'18',rx:'5'}],
+            ['path', {d:'M8 10h8'}],
+            ['path', {d:'M8 14h5'}],
+            ['path', {d:'m15 17 2 2 4-4'}]
+        ];
+
+    paths.forEach(([tag, attrs]) => {
+
+        const el = document.createElementNS(ns, tag);
+
+        Object.entries(attrs).forEach(([key, value]) => {
+            el.setAttribute(key, value);
+        });
+
+        svg.appendChild(el);
+
+    });
 
     return svg;
 }
 
-function sortNewest(items){
-    return [...items].sort(
-        (a,b)=>getTimestamp(b)-getTimestamp(a)
+/* Premium Badge */
+
+function makeBadge(className, type) {
+
+    const isFile = type === 'file';
+
+    const span = document.createElement('span');
+
+    span.className =
+        className + ' ' + (isFile ? 'file' : 'ai');
+
+    span.appendChild(createSVG(isFile ? 'file' : 'ai'));
+
+    span.appendChild(
+        document.createTextNode(isFile ? ' FILE' : ' AI')
     );
-}
-
-/* LOAD CONTENT */
-
-async function loadContent(){
-
-    gallery.innerHTML = `
-        <div class="state-box">
-            <div class="loader"></div>
-            Loading content...
-        </div>
-    `;
-
-    try{
-
-        const response = await fetch(JSON_URL,{
-            cache:"no-cache"
-        });
-
-        if(!response.ok){
-            throw new Error("GitHub JSON unavailable");
-        }
-
-        const data = await response.json();
-
-        allPrompts = Array.isArray(data.prompts)
-            ? data.prompts.map(item=>({
-                ...item,
-                _type:"prompt"
-            }))
-            : [];
-
-        allPresets = Array.isArray(data.presets)
-            ? data.presets.map(item=>({
-                ...item,
-                _type:"preset"
-            }))
-            : [];
-
-        // Assign IDs before sorting so existing JSON order is preserved.
-        allItems = [
-            ...allPrompts,
-            ...allPresets
-        ];
-
-        assignPostIds(allItems);
-        allItems = sortNewest(allItems);
-
-        renderTrending();
-        renderContent();
-        openInitialDetail();
-
-    }catch(error){
-
-        console.error(error);
-
-        gallery.innerHTML = `
-            <div class="state-box">
-                Unable to load content.
-                <br>
-                Please check your GitHub JSON URL.
-            </div>
-        `;
-
-        trendingTrack.innerHTML = `
-            <div class="state-box">Content unavailable.</div>
-        `;
-    }
-}
-
-/* POST ID SYSTEM */
-
-function assignPostIds(items){
-
-    // Keep every valid existing ID unchanged.
-    let highest = 0;
-
-    items.forEach(item=>{
-
-        const match = /^post(\d+)$/i.exec(
-            text(item.id).trim()
-        );
-
-        if(match){
-            highest = Math.max(highest,Number(match[1]));
-        }
-
-    });
-
-    // Assign the next available ID to items that do not have one.
-    items.forEach(item=>{
-
-        const currentId = text(item.id).trim();
-
-        if(/^post\d+$/i.test(currentId)) return;
-
-        highest++;
-
-        item.id = "post" + String(highest).padStart(4,"0");
-
-    });
-}
-
-/* CREATE CARD */
-
-function createCard(item,trending=false){
-
-    const card = document.createElement("article");
-
-    card.className = trending ? "trending-card" : "card";
-    card.tabIndex = 0;
-    card.setAttribute("role","button");
-
-    const title = text(item.title || "Untitled");
-    const image = safeImage(item.image);
-
-    const img = document.createElement("img");
-
-    img.src = image || "";
-    img.alt = title;
-    img.loading = "lazy";
-    img.decoding = "async";
-
-    const imageBox = document.createElement("div");
-
-    imageBox.className = trending
-        ? "trending-image"
-        : "card-image";
-
-    imageBox.appendChild(img);
-
-    if(!trending){
-
-        const badge = document.createElement("div");
-
-        badge.className = "card-type";
-
-        badge.textContent = item._type === "preset"
-            ? "PRESET"
-            : "AI PROMPT";
-
-        imageBox.appendChild(badge);
-    }
-
-    const info = document.createElement("div");
-
-    info.className = trending
-        ? "trending-info"
-        : "card-content";
-
-    const heading = document.createElement("h3");
-
-    heading.className = trending ? "" : "card-title";
-    heading.textContent = title;
-
-    info.appendChild(heading);
-
-    card.append(imageBox,info);
-
-    const openDetail = ()=>{
-
-        const exeLink = text(item.exeUrl).trim();
-
-        // If this post has an Exe.io short URL, open that first.
-        // If no short URL exists, keep the normal detail-page behavior.
-        if(exeLink.startsWith("https://") || exeLink.startsWith("http://")){
-            location.href = exeLink;
-            return;
-        }
-
-        showDetail(item);
-    };
-
-    card.addEventListener("click",openDetail);
-
-    card.addEventListener("keydown",event=>{
-
-        if(event.key === "Enter" || event.key === " "){
-            event.preventDefault();
-            openDetail();
-        }
-
-    });
-
-    return card;
-}
-
-/* RENDER CONTENT */
-
-function renderContent(){
-
-    const filtered = allItems.filter(item=>{
-
-        const matchesType =
-            activeFilter === "all" ||
-            item._type === activeFilter;
-
-        if(!matchesType) return false;
-
-        const searchable = [
-            item.title,
-            item.description,
-            item.category,
-            item.tags,
-            item.prompt,
-            item.content
-        ].map(value=>{
-
-            return Array.isArray(value)
-                ? value.join(" ")
-                : text(value);
-
-        }).join(" ").toLowerCase();
-
-        return searchable.includes(searchQuery);
-    });
-
-    gallery.replaceChildren();
-
-    $("contentCount").textContent = filtered.length;
-
-    if(!filtered.length){
-
-        gallery.innerHTML = `
-            <div class="state-box">
-                No content found.
-                <br>
-                Try another keyword.
-            </div>
-        `;
-
-        return;
-    }
-
-    const fragment = document.createDocumentFragment();
-
-    filtered.forEach((item,index)=>{
-
-        const card = createCard(item);
-
-        card.style.animationDelay =
-            Math.min(index*45,450)+"ms";
-
-        fragment.appendChild(card);
-    });
-
-    gallery.appendChild(fragment);
-}
-
-/* CONTINUOUS INFINITE TRENDING */
-
-function renderTrending(){
-
-    const trending = allItems.filter(isTrending);
-
-    trendingTrack.replaceChildren();
-
-    $("trendingCount").textContent = trending.length;
-
-    if(!trending.length){
-
-        trendingTrack.innerHTML = `
-            <div class="state-box">
-                No trending content available.
-            </div>
-        `;
-
-        trendingTrack.style.animation = "none";
-
-        return;
-    }
-
-    const createGroup = ()=>{
-
-        const group = document.createElement("div");
-
-        group.className = "trending-group";
-
-        trending.forEach(item=>{
-            group.appendChild(createCard(item,true));
-        });
-
-        return group;
-    };
-
-    const groupOne = createGroup();
-    const groupTwo = createGroup();
-
-    trendingTrack.append(groupOne,groupTwo);
-
-    requestAnimationFrame(()=>{
-
-        const width = groupOne.getBoundingClientRect().width;
-
-        if(!width) return;
-
-        const duration = Math.max(12,width/45);
-
-        trendingTrack.style.setProperty(
-            "--speed",
-            duration+"s"
-        );
-
-        trendingTrack.style.animation = "none";
-
-        void trendingTrack.offsetWidth;
-
-        trendingTrack.style.animation =
-            "infiniteTrending var(--speed) linear infinite";
-    });
-}
-
-/* DETAIL PAGE */
-
-function showDetail(item,updateHistory=true){
-
-    currentItem = item;
-
-    const title = text(item.title || "Untitled");
-    const image = safeImage(item.image);
-
-    $("detailTitle").textContent = title;
-
-    $("detailType").replaceChildren();
-
-    const typeText = document.createElement("span");
-
-    typeText.textContent = item._type === "preset"
-        ? "PREMIUM PRESET"
-        : "AI PROMPT";
-
-    $("detailType").append(
-        icon("spark"),
-        typeText
-    );
-
-    $("detailDescription").textContent = getDescription(item);
-
-    $("detailImage").src = image || "";
-    $("detailImage").alt = title;
-
-    const promptSection = $("promptSection");
-    const presetArea = $("presetDownloadArea");
-
-    if(item._type === "preset"){
-
-        promptSection.style.display = "none";
-        presetArea.style.display = "block";
-
-        $("presetDownloadButton").onclick = downloadPrompt;
-
-    }else{
-
-        promptSection.style.display = "block";
-        presetArea.style.display = "none";
-
-        const prompt = getPrompt(item);
-
-        const promptBox = $("promptBox");
-        const moreButton = $("moreButton");
-
-        promptBox.textContent = prompt;
-
-        promptBox.classList.add("collapsed");
-        promptBox.classList.remove("expanded");
-
-        moreButton.classList.remove("expanded");
-        $("moreButtonText").textContent = "Show More";
-
-        moreButton.style.display = "none";
-
-        requestAnimationFrame(()=>{
-
-            if(promptBox.scrollHeight > 230){
-                moreButton.style.display = "flex";
-            }
-
-        });
-
-        const actionButton = $("actionButton");
-
-        const action = text(item.action || "copy").toLowerCase();
-
-        const isDownload = action === "download";
-
-        actionButton.className =
-            "action-button " +
-            (isDownload ? "download-button" : "copy-button");
-
-        actionButton.replaceChildren();
-
-        actionButton.append(
-            icon(isDownload ? "download" : "copy"),
-            createActionText(
-                isDownload ? "Download" : "Copy Prompt"
-            )
-        );
-
-        actionButton.onclick = isDownload
-            ? downloadPrompt
-            : copyPrompt;
-    }
-
-    /* METADATA */
-
-    const meta = $("detailMeta");
-
-    meta.replaceChildren();
-
-    const metaValues = [
-        {
-            icon:"image",
-            text:item.category ||
-                (item._type === "preset"
-                    ? "Premium Preset"
-                    : "Creative Prompt")
-        },
-        {
-            icon:"clock",
-            text:item.created_at || "AI Collection"
-        }
-    ];
-
-    metaValues.forEach(value=>{
-
-        const span = document.createElement("span");
-
-        span.className = "meta-item";
-
-        span.append(
-            icon(value.icon),
-            document.createTextNode(value.text)
-        );
-
-        meta.appendChild(span);
-    });
-
-    /* SWITCH VIEW */
-
-    homeView.style.display = "none";
-
-    detailView.classList.remove("active");
-
-    void detailView.offsetWidth;
-
-    detailView.classList.add("active");
-
-    bottomNav.classList.add("hidden");
-
-    document.body.classList.add("detail-open");
-    document.body.classList.remove("search-focused");
-
-    /* URL HISTORY */
-
-    if(updateHistory){
-
-        const params = new URLSearchParams();
-
-        params.set("id",text(item.id));
-        params.set("type",item._type);
-
-        history.pushState(
-            {
-                detail:true,
-                id:text(item.id),
-                type:item._type
-            },
-            "",
-            "#"+params.toString()
-        );
-    }
-
-    window.scrollTo({
-        top:0,
-        behavior:"smooth"
-    });
-}
-
-function createActionText(value){
-
-    const span = document.createElement("span");
-
-    span.textContent = value;
 
     return span;
 }
 
-/* SHOW MORE / SHOW LESS */
+/* Image */
 
-$("moreButton").addEventListener("click",()=>{
+function makeImg(src, alt) {
 
-    const promptBox = $("promptBox");
-    const button = $("moreButton");
-    const label = $("moreButtonText");
+    const img = document.createElement('img');
 
-    const expanded = promptBox.classList.contains("expanded");
+    img.src = src;
 
-    if(expanded){
+    img.alt = alt;
 
-        promptBox.classList.remove("expanded");
-        promptBox.classList.add("collapsed");
+    img.loading = 'lazy';
 
-        button.classList.remove("expanded");
+    img.decoding = 'async';
 
-        label.textContent = "Show More";
+    img.draggable = false;
 
-    }else{
+    img.onerror = function() {
+        this.style.opacity = '.25';
+    };
 
-        promptBox.classList.remove("collapsed");
-        promptBox.classList.add("expanded");
-
-        button.classList.add("expanded");
-
-        label.textContent = "Show Less";
-    }
-
-});
-
-/* INITIAL DETAIL */
-
-function findItem(id,type){
-
-    return allItems.find(item=>
-        String(item.id) === String(id) &&
-        item._type === type
-    );
+    return img;
 }
 
-function openInitialDetail(){
+/* =========================================
+   TRENDING RENDER
+========================================= */
 
-    // Exe.io can redirect to:
-    // https://your-site.github.io/?post=post0001
-    const queryParams = new URLSearchParams(location.search);
-    const postId = queryParams.get("post");
+function renderTrending(items) {
 
-    if(postId){
+    const section =
+        document.getElementById('trendingSection');
 
-        const item = allItems.find(item=>
-            String(item.id) === String(postId)
+    const scroll =
+        document.getElementById('trendingScrollBox');
+
+    const countEl =
+        document.getElementById('trendingCount');
+
+    const trending = items
+        .filter(p => p.trending)
+        .slice(0, 10);
+
+    if (!trending.length) {
+
+        section.style.display = 'none';
+
+        scroll.innerHTML = '';
+
+        return;
+
+    }
+
+    section.style.display = 'block';
+
+    countEl.textContent = trending.length;
+
+    scroll.innerHTML = '';
+
+    const repeatCount =
+        trending.length < 6
+        ? Math.ceil(6 / trending.length)
+        : 1;
+
+    let sequence = [];
+
+    for (let r = 0; r < repeatCount; r++) {
+        sequence = sequence.concat(trending);
+    }
+
+    /* Infinite duplicated cards */
+
+    const fullList = sequence.concat(sequence);
+
+    fullList.forEach(item => {
+
+        const a = document.createElement('a');
+
+        a.className = 'trending-card';
+
+        a.draggable = false;
+
+        a.href = item.link;
+
+        const wrap = document.createElement('div');
+
+        wrap.className = 'trending-image-wrap';
+
+        wrap.appendChild(makeImg(item.image, item.title));
+
+        wrap.appendChild(
+            makeBadge('trending-type-badge', item.type)
         );
 
-        if(item){
-            showDetail(item,false);
-            return;
-        }
+        const title = document.createElement('div');
+
+        title.className = 'trending-title';
+
+        title.textContent = item.title;
+
+        a.appendChild(wrap);
+
+        a.appendChild(title);
+
+        scroll.appendChild(a);
+
+    });
+
+    /* Start in the middle for scrolling in both directions */
+
+    requestAnimationFrame(() => {
+
+        const halfWidth = scroll.scrollWidth / 2;
+
+        scroll.scrollLeft = halfWidth;
+
+    });
+
+    if (window.trendingAnim) {
+        window.trendingAnim.reset();
     }
 
-    // Keep compatibility with the website's existing #id=...&type=... URLs.
-    const hashParams = new URLSearchParams(
-        location.hash.replace(/^#/,"")
-    );
-
-    const id = hashParams.get("id");
-    const type = hashParams.get("type");
-
-    if(!id || !type) return;
-
-    const item = findItem(id,type);
-
-    if(item) showDetail(item,false);
 }
 
-/* BACK TO HOME */
+/* =========================================
+   GALLERY SYSTEM
+========================================= */
 
-function showHome(){
+function getGalleryId(type) {
 
-    currentItem = null;
+    if (type === 'file') return 'galleryFile';
 
-    detailView.classList.remove("active");
+    if (type === 'prompt') return 'galleryAiPrompt';
 
-    homeView.style.display = "block";
+    return 'galleryHome';
 
-    bottomNav.classList.remove("hidden");
+}
 
-    document.body.classList.remove("detail-open");
+function renderCards(type, list) {
+
+    const container =
+        document.getElementById(getGalleryId(type));
+
+    if (!container) return;
+
+    container.innerHTML = '';
+
+    if (!list.length) {
+
+        const p = document.createElement('p');
+
+        p.style.cssText =
+            'grid-column:1/-1;text-align:center;color:var(--sub);padding:25px;';
+
+        p.textContent = 'No items found.';
+
+        container.appendChild(p);
+
+        return;
+
+    }
+
+    list.forEach(item => {
+
+        const card = document.createElement('a');
+
+        card.className = 'card';
+
+        card.href = item.link;
+
+        const imgWrap = document.createElement('div');
+
+        imgWrap.className = 'image-container';
+
+        imgWrap.appendChild(
+            makeImg(item.image, item.title)
+        );
+
+        imgWrap.appendChild(
+            makeBadge('card-type-badge', item.type)
+        );
+
+        const h3 = document.createElement('h3');
+
+        h3.className = 'card-title';
+
+        h3.textContent = item.title;
+
+        card.appendChild(imgWrap);
+
+        card.appendChild(h3);
+
+        container.appendChild(card);
+
+    });
+
+}
+
+/* =========================================
+   TAB SWITCHING
+========================================= */
+
+function switchTab(type) {
+
+    currentTab = type;
+
+    document.getElementById('navHome')
+        .classList.toggle('active', type === 'home');
+
+    document.getElementById('navAiPrompt')
+        .classList.toggle('active', type === 'prompt');
+
+    document.getElementById('navFile')
+        .classList.toggle('active', type === 'file');
+
+    const sideHome =
+        document.getElementById('sideNavHome');
+
+    const sidePrompt =
+        document.getElementById('sideNavPrompt');
+
+    const sideFile =
+        document.getElementById('sideNavFile');
+
+    if (sideHome) {
+        sideHome.classList.toggle('active', type === 'home');
+    }
+
+    if (sidePrompt) {
+        sidePrompt.classList.toggle('active', type === 'prompt');
+    }
+
+    if (sideFile) {
+        sideFile.classList.toggle('active', type === 'file');
+    }
+
+    document.getElementById('pageHome')
+        .classList.toggle('active', type === 'home');
+
+    document.getElementById('pageAiPrompt')
+        .classList.toggle('active', type === 'prompt');
+
+    document.getElementById('pageFile')
+        .classList.toggle('active', type === 'file');
+
+    document.getElementById('searchInput').value = '';
+
+    document.getElementById('searchPrompt').value = '';
+
+    document.getElementById('searchFile').value = '';
+
+    const deskSearch =
+        document.getElementById('desktopSearchInput');
+
+    if (deskSearch) deskSearch.value = '';
+
+    renderCards('home', allHomeItems);
+
+    renderCards('prompt', allPrompts);
+
+    renderCards('file', allFiles);
+
+    document.getElementById('allContentCount').textContent =
+        allHomeItems.length;
+
+    const deskTitle =
+        document.getElementById('desktopTopbarTitle');
+
+    if (deskTitle) {
+
+        if (type === 'home') {
+            deskTitle.textContent = 'IEV Prompt';
+        }
+
+        else if (type === 'prompt') {
+            deskTitle.textContent = 'AI Prompts';
+        }
+
+        else if (type === 'file') {
+            deskTitle.textContent = 'Files';
+        }
+
+    }
+
+    updateClearButtons();
+
+    if (type === 'home') {
+        renderTrending(allHomeItems);
+    }
 
     window.scrollTo({
-        top:0,
-        behavior:"smooth"
+        top: 0,
+        behavior: 'smooth'
     });
+
 }
 
-function goBack(){
+/* =========================================
+   SEARCH SYSTEM
+========================================= */
 
-    if(location.hash){
-        history.back();
-    }else{
-        showHome();
-    }
+function matchTitle(p, q) {
+
+    return p.title.toLowerCase().includes(q);
+
 }
 
-$("backButton").addEventListener("click",goBack);
+function handleDesktopSearch(val) {
 
-$("homeBrand").addEventListener("click",()=>{
+    const q = val.toLowerCase().trim();
 
-    if(location.hash){
+    if (currentTab === 'home') {
 
-        history.pushState(
-            {},
-            "",
-            location.pathname+location.search
+        const filtered = allHomeItems.filter(
+            p => matchTitle(p, q)
         );
+
+        renderCards('home', filtered);
+
+        document.getElementById('allContentCount').textContent =
+            filtered.length;
+
+        document.getElementById('trendingSection').style.display =
+            (q || !allHomeItems.some(p => p.trending))
+            ? 'none'
+            : 'block';
+
+        if (!q) renderTrending(allHomeItems);
+
     }
 
-    showHome();
-});
+    else if (currentTab === 'prompt') {
 
-/* HISTORY */
+        renderCards(
+            'prompt',
+            allPrompts.filter(p => matchTitle(p, q))
+        );
 
-window.addEventListener("popstate",()=>{
+    }
 
-    const params = new URLSearchParams(
-        location.hash.replace(/^#/,"")
+    else if (currentTab === 'file') {
+
+        renderCards(
+            'file',
+            allFiles.filter(p => matchTitle(p, q))
+        );
+
+    }
+
+}
+
+/* =========================================
+   ADS SYSTEM
+========================================= */
+
+function setupAds() {
+
+    const cfg =
+        document.getElementById('bottomAdConfig');
+
+    if (!cfg || !cfg.dataset.image) return;
+
+    document.getElementById('adIconImg').src =
+        cfg.dataset.image;
+
+    document.getElementById('adTitleText').textContent =
+        cfg.dataset.title || '';
+
+    document.getElementById('adBtnLink').textContent =
+        cfg.dataset.btn || 'OPEN';
+
+    document.getElementById('adBtnLink').href =
+        cfg.dataset.link || '#';
+
+    document.getElementById('fixedBottomAd').style.display =
+        'flex';
+
+}
+
+/* =========================================
+   CLEAR SEARCH
+========================================= */
+
+function clearSearch(inputId) {
+
+    const input = document.getElementById(inputId);
+
+    input.value = '';
+
+    input.focus();
+
+    if (inputId === 'searchInput') {
+
+        renderCards('home', allHomeItems);
+
+        document.getElementById('allContentCount').textContent =
+            allHomeItems.length;
+
+        renderTrending(allHomeItems);
+
+    }
+
+    if (inputId === 'searchPrompt') {
+        renderCards('prompt', allPrompts);
+    }
+
+    if (inputId === 'searchFile') {
+        renderCards('file', allFiles);
+    }
+
+    updateClearButtons();
+
+}
+
+/* =========================================
+   CLEAR BUTTON VISIBILITY
+========================================= */
+
+function updateClearButtons() {
+
+    const map = [
+
+        {input:'searchInput', btn:'clearHome'},
+
+        {input:'searchPrompt', btn:'clearPrompt'},
+
+        {input:'searchFile', btn:'clearFile'}
+
+    ];
+
+    map.forEach(({input, btn}) => {
+
+        const inp = document.getElementById(input);
+
+        const b = document.getElementById(btn);
+
+        if (inp && b) {
+            b.classList.toggle('visible', inp.value.length > 0);
+        }
+
+    });
+
+}
+
+/* Home Search */
+
+document.getElementById('searchInput')
+.addEventListener('input', function() {
+
+    const q = this.value.toLowerCase().trim();
+
+    const filtered = allHomeItems.filter(
+        p => matchTitle(p, q)
     );
 
-    const id = params.get("id");
-    const type = params.get("type");
+    renderCards('home', filtered);
 
-    if(id && type){
+    document.getElementById('allContentCount').textContent =
+        filtered.length;
 
-        const item = findItem(id,type);
+    document.getElementById('trendingSection').style.display =
+        (q || !allHomeItems.some(p => p.trending))
+        ? 'none'
+        : 'block';
 
-        if(item){
-            showDetail(item,false);
+    if (!q) renderTrending(allHomeItems);
+
+    updateClearButtons();
+
+});
+
+/* Prompt Search */
+
+document.getElementById('searchPrompt')
+.addEventListener('input', function() {
+
+    const q = this.value.toLowerCase().trim();
+
+    renderCards(
+        'prompt',
+        allPrompts.filter(p => matchTitle(p, q))
+    );
+
+    updateClearButtons();
+
+});
+
+/* File Search */
+
+document.getElementById('searchFile')
+.addEventListener('input', function() {
+
+    const q = this.value.toLowerCase().trim();
+
+    renderCards(
+        'file',
+        allFiles.filter(p => matchTitle(p, q))
+    );
+
+    updateClearButtons();
+
+});
+
+/* Start */
+
+try {
+
+    init();
+
+} catch (e) {
+
+    console.error('IEV Prompt Init Error:', e);
+
+}
+
+</script>
+
+<script>
+
+/* =========================================
+   TRENDING INFINITE AUTO ANIMATION
+   TOUCH / MOUSE DRAG
+   VELOCITY BASED AUTO SCROLL
+========================================= */
+
+const scrollBox =
+    document.getElementById('trendingScrollBox');
+
+if (scrollBox) {
+
+    let isPaused = false;
+
+    let isDragging = false;
+
+    let startX = 0;
+
+    let startScrollLeft = 0;
+
+    let hasDragged = false;
+
+    let activePointerId = null;
+
+    let lastFrameTime = 0;
+
+    /* Original auto speed */
+
+    const speedPxPerSecond = 22;
+
+    const dragSensitivity = 1.15;
+
+    /* Dynamic speed */
+
+    let currentSpeed = speedPxPerSecond;
+
+    let targetSpeed = speedPxPerSecond;
+
+    let lastPointerX = 0;
+
+    let lastPointerTime = 0;
+
+    let dragVelocity = speedPxPerSecond;
+
+    /* Smooth return speed */
+
+    const speedRecovery = 2.5;
+
+    /* Infinite scroll position */
+
+    function normalizeScroll() {
+
+        const halfWidth = scrollBox.scrollWidth / 2;
+
+        if (halfWidth <= 0) return;
+
+        if (scrollBox.scrollLeft >= halfWidth) {
+
+            scrollBox.scrollLeft -= halfWidth;
+
+        }
+
+        else if (scrollBox.scrollLeft < 0) {
+
+            scrollBox.scrollLeft += halfWidth;
+
+        }
+
+    }
+
+    /* Pause Animation */
+
+    function pauseAnimation() {
+
+        isPaused = true;
+
+    }
+
+    /* Resume Animation */
+
+    function resumeAnimation() {
+
+        isDragging = false;
+
+        activePointerId = null;
+
+        scrollBox.classList.remove('dragging');
+
+        isPaused = false;
+
+        /* Continue with drag velocity */
+
+        currentSpeed = dragVelocity;
+
+        targetSpeed = speedPxPerSecond;
+
+        lastFrameTime = 0;
+
+    }
+
+    /* Touch / Mouse Start */
+
+    scrollBox.addEventListener('pointerdown', (e) => {
+
+        if (e.pointerType === 'mouse' && e.button !== 0) {
             return;
         }
-    }
 
-    showHome();
-});
+        isDragging = true;
 
-/* COPY PROMPT */
+        isPaused = true;
 
-async function copyPrompt(){
+        hasDragged = false;
 
-    if(!currentItem || currentItem._type === "preset") return;
+        activePointerId = e.pointerId;
 
-    const prompt = getPrompt(currentItem);
+        startX = e.clientX;
 
-    try{
+        lastPointerX = e.clientX;
 
-        if(navigator.clipboard && window.isSecureContext){
+        startScrollLeft = scrollBox.scrollLeft;
 
-            await navigator.clipboard.writeText(prompt);
+        lastPointerTime = performance.now();
 
-        }else{
+        dragVelocity = currentSpeed;
 
-            const textarea = document.createElement("textarea");
+        scrollBox.classList.add('dragging');
 
-            textarea.value = prompt;
+        try {
 
-            textarea.style.position = "fixed";
-            textarea.style.opacity = "0";
+            scrollBox.setPointerCapture(e.pointerId);
 
-            document.body.appendChild(textarea);
+        } catch (_) {}
 
-            textarea.select();
-
-            const success = document.execCommand("copy");
-
-            textarea.remove();
-
-            if(!success) throw new Error("Copy failed");
-        }
-
-        showToast("Prompt copied successfully!");
-
-    }catch(error){
-
-        console.error(error);
-
-        showToast("Unable to copy prompt.");
-    }
-}
-
-/* DOWNLOAD PROMPT / PRESET */
-
-function downloadPrompt(){
-
-    if(!currentItem) return;
-
-    const prompt = getPrompt(currentItem);
-
-    const title = text(currentItem.title || "AI-Prompt");
-
-    const safeName = title
-        .replace(/[\\/:*?"<>|]/g,"")
-        .trim()
-        .replace(/\s+/g,"-")
-        .slice(0,80) || "AI-Prompt";
-
-    const blob = new Blob(
-        [prompt],
-        {type:"text/plain;charset=utf-8"}
-    );
-
-    const url = URL.createObjectURL(blob);
-
-    const link = document.createElement("a");
-
-    link.href = url;
-    link.download = safeName+".txt";
-
-    document.body.appendChild(link);
-
-    link.click();
-
-    link.remove();
-
-    setTimeout(()=>URL.revokeObjectURL(url),1000);
-
-    showToast(
-        currentItem._type === "preset"
-            ? "Preset downloaded successfully!"
-            : "Prompt downloaded successfully!"
-    );
-}
-
-/* TOAST */
-
-let toastTimer;
-
-function showToast(message){
-
-    const toast = $("toast");
-
-    toast.textContent = message;
-
-    toast.classList.add("show");
-
-    clearTimeout(toastTimer);
-
-    toastTimer = setTimeout(()=>{
-        toast.classList.remove("show");
-    },2400);
-}
-
-/* SEARCH FOCUS */
-
-searchInput.addEventListener("focus",()=>{
-
-    if(!detailView.classList.contains("active")){
-        document.body.classList.add("search-focused");
-    }
-});
-
-searchInput.addEventListener("blur",()=>{
-
-    document.body.classList.remove("search-focused");
-
-});
-
-/* LIVE SEARCH */
-
-searchInput.addEventListener("input",function(){
-
-    searchQuery = this.value.toLowerCase().trim();
-
-    clearSearch.classList.toggle(
-        "visible",
-        this.value.length > 0
-    );
-
-    $("trendingSection").style.display =
-        searchQuery || activeFilter !== "all"
-            ? "none"
-            : "block";
-
-    renderContent();
-});
-
-/* CLEAR SEARCH */
-
-clearSearch.addEventListener("click",()=>{
-
-    searchInput.value = "";
-
-    searchQuery = "";
-
-    clearSearch.classList.remove("visible");
-
-    $("trendingSection").style.display =
-        activeFilter === "all" ? "block" : "none";
-
-    renderContent();
-
-    searchInput.focus();
-});
-
-/* BOTTOM NAVIGATION */
-
-const navItems = document.querySelectorAll(".nav-item");
-
-navItems.forEach(button=>{
-
-    button.addEventListener("click",()=>{
-
-        const filter = button.dataset.filter;
-
-        activeFilter = filter;
-
-        navItems.forEach(item=>{
-
-            item.classList.toggle(
-                "active",
-                item === button
-            );
-        });
-
-        const heading = $("contentHeading");
-
-        heading.replaceChildren();
-
-        if(filter === "all"){
-
-            heading.append(
-                icon("grid"),
-                document.createTextNode("All Content")
-            );
-
-        }else if(filter === "prompt"){
-
-            heading.append(
-                icon("prompt"),
-                document.createTextNode("AI Prompts")
-            );
-
-        }else{
-
-            heading.append(
-                icon("preset"),
-                document.createTextNode("Premium Presets")
-            );
-        }
-
-        $("trendingSection").style.display =
-            filter === "all" && !searchQuery
-                ? "block"
-                : "none";
-
-        renderContent();
-
-        if(detailView.classList.contains("active")){
-
-            detailView.classList.remove("active");
-
-            homeView.style.display = "block";
-
-            currentItem = null;
-
-            document.body.classList.remove("detail-open");
-        }
-
-        bottomNav.classList.remove("hidden");
-
-        document.body.classList.remove("search-focused");
-
-        if(location.hash){
-
-            history.pushState(
-                {},
-                "",
-                location.pathname+location.search
-            );
-        }
-
-        window.scrollTo({
-            top:0,
-            behavior:"smooth"
-        });
     });
-});
 
-/* INITIALIZE */
+    /* Drag Movement */
 
-$("year").textContent = new Date().getFullYear();
+    scrollBox.addEventListener('pointermove', (e) => {
 
-loadContent();
+        if (!isDragging || e.pointerId !== activePointerId) {
+            return;
+        }
+
+        const distance = e.clientX - startX;
+
+        const now = performance.now();
+
+        const deltaX = e.clientX - lastPointerX;
+
+        const deltaTime = now - lastPointerTime;
+
+        if (Math.abs(distance) > 5) {
+
+            hasDragged = true;
+
+        }
+
+        if (hasDragged) {
+
+            scrollBox.scrollLeft =
+                startScrollLeft - (distance * dragSensitivity);
+
+            normalizeScroll();
+
+            if (deltaTime > 0) {
+
+                const instantVelocity =
+                    (-deltaX * dragSensitivity) / (deltaTime / 1000);
+
+                /* Smooth velocity tracking */
+
+                dragVelocity =
+                    dragVelocity * 0.25 +
+                    instantVelocity * 0.75;
+
+            }
+
+            lastPointerX = e.clientX;
+
+            lastPointerTime = now;
+
+            if (e.cancelable) {
+                e.preventDefault();
+            }
+
+        }
+
+    });
+
+    /* Release */
+
+    scrollBox.addEventListener('pointerup', (e) => {
+
+        if (e.pointerId === activePointerId) {
+
+            resumeAnimation();
+
+        }
+
+    });
+
+    scrollBox.addEventListener(
+        'pointercancel',
+        resumeAnimation
+    );
+
+    scrollBox.addEventListener('lostpointercapture', () => {
+
+        if (isDragging) {
+            resumeAnimation();
+        }
+
+    });
+
+    /* Mouse Hover Pause */
+
+    scrollBox.addEventListener('pointerenter', (e) => {
+
+        if (e.pointerType === 'mouse' && !isDragging) {
+
+            pauseAnimation();
+
+        }
+
+    });
+
+    scrollBox.addEventListener('pointerleave', (e) => {
+
+        if (e.pointerType === 'mouse' && !isDragging) {
+
+            resumeAnimation();
+
+        }
+
+    });
+
+    /* Prevent Accidental Card Click During Drag */
+
+    scrollBox.addEventListener('click', (e) => {
+
+        if (hasDragged) {
+
+            e.preventDefault();
+
+            e.stopPropagation();
+
+            hasDragged = false;
+
+        }
+
+    }, true);
+
+    /* Continuous Infinite Animation */
+
+    function animateTrending(timestamp) {
+
+        if (!lastFrameTime) {
+            lastFrameTime = timestamp;
+        }
+
+        const delta = Math.min(
+            (timestamp - lastFrameTime) / 1000,
+            0.04
+        );
+
+        lastFrameTime = timestamp;
+
+        if (
+            !isPaused &&
+            !isDragging &&
+            scrollBox.scrollWidth > scrollBox.clientWidth
+        ) {
+
+            /* Gradually return to original speed */
+
+            const difference = targetSpeed - currentSpeed;
+
+            currentSpeed +=
+                difference * Math.min(1, speedRecovery * delta);
+
+            /* Infinite scrolling */
+
+            scrollBox.scrollLeft +=
+                currentSpeed * delta;
+
+            normalizeScroll();
+
+        }
+
+        requestAnimationFrame(animateTrending);
+
+    }
+
+    /* Mobile Touch Support */
+
+    scrollBox.style.touchAction = 'pan-y';
+
+    /* Reset Animation */
+
+    window.trendingAnim = {
+
+        reset() {
+
+            lastFrameTime = 0;
+
+            currentSpeed = speedPxPerSecond;
+
+            targetSpeed = speedPxPerSecond;
+
+            requestAnimationFrame(() => {
+
+                const halfWidth = scrollBox.scrollWidth / 2;
+
+                scrollBox.scrollLeft = halfWidth;
+
+            });
+
+        }
+
+    };
+
+    requestAnimationFrame(animateTrending);
+
+}
 
 </script>
 
