@@ -1,0 +1,1500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffffff">
+
+<title>LR Prompt - Details</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+
+/* =========================
+   ROOT DESIGN
+========================= */
+
+:root {
+    --bg: #ffffff;
+    --text: #17251e;
+    --sub: #718078;
+
+    --green: #16865b;
+    --green-light: #e5f5eb;
+    --blue: #1684c4;
+
+    --glass: rgba(255,255,255,.76);
+    --border: rgba(255,255,255,.95);
+
+    --shadow: 0 8px 30px rgba(30,80,55,.09);
+
+    --font-main: 'Inter', sans-serif;
+    --font-heading: 'Outfit', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-main);
+    min-height: 100vh;
+    padding-bottom: 100px;
+    overflow-x: hidden;
+}
+
+/* =========================
+   ANIMATED BACKGROUND
+========================= */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
+
+    background:
+        radial-gradient(circle at 5% 10%,
+        rgba(112,190,145,.16), transparent 30%),
+
+        radial-gradient(circle at 95% 35%,
+        rgba(80,160,115,.13), transparent 32%),
+
+        radial-gradient(circle at 50% 95%,
+        rgba(120,190,150,.12), transparent 35%);
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    width: 350px;
+    height: 350px;
+    top: 15%;
+    left: -180px;
+    border-radius: 50%;
+    background: rgba(22,134,91,.045);
+    filter: blur(70px);
+    pointer-events: none;
+    z-index: -1;
+    animation: backgroundFloat 12s ease-in-out infinite alternate;
+}
+
+@keyframes backgroundFloat {
+    from {
+        transform: translate(0,0) scale(1);
+    }
+    to {
+        transform: translate(100px,120px) scale(1.3);
+    }
+}
+
+/* =========================
+   TOP NAVBAR
+========================= */
+
+.top-navbar {
+    width: calc(100% - 30px);
+    max-width: 1120px;
+    margin: 10px auto 0;
+    padding: 10px 15px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    position: sticky;
+    top: 8px;
+    z-index: 100;
+
+    background: rgba(255,255,255,.80);
+
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+
+    border: 1px solid rgba(220,235,225,.8);
+    border-radius: 17px;
+
+    box-shadow: 0 5px 22px rgba(30,80,55,.07);
+
+    animation: navbarAppear .8s cubic-bezier(.2,.8,.2,1) both;
+
+    transition: .35s ease;
+}
+
+.top-navbar:hover {
+    box-shadow: 0 9px 30px rgba(30,80,55,.13);
+}
+
+@keyframes navbarAppear {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* BRAND */
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    text-decoration: none;
+    color: var(--text);
+    min-width: 0;
+}
+
+/* PROFILE IMAGE */
+
+.brand-image {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    overflow: hidden;
+
+    background: linear-gradient(135deg,#d9f2e2,#a9d9bc);
+
+    border: 2px solid #ffffff;
+
+    box-shadow: 0 3px 14px rgba(22,134,91,.19);
+
+    transition: .4s cubic-bezier(.2,.8,.2,1);
+}
+
+.brand:hover .brand-image {
+    transform: rotate(-8deg) scale(1.09);
+    box-shadow: 0 5px 20px rgba(22,134,91,.28);
+}
+
+.brand-image img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+}
+
+/* BRAND NAME */
+
+.brand-name {
+    font-family: var(--font-heading);
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -.6px;
+    white-space: nowrap;
+}
+
+.brand-name span {
+    color: var(--green);
+}
+
+/* =========================
+   MAIN CONTAINER
+========================= */
+
+.main-container {
+    width: 100%;
+    max-width: 1120px;
+    margin: auto;
+    padding: 20px 15px 45px;
+}
+
+/* =========================
+   HERO IMAGE
+========================= */
+
+.hero-image-card {
+    width: 100%;
+    height: auto;
+    overflow: hidden;
+    position: relative;
+    border-radius: 19px;
+
+    background: transparent;
+
+    animation: heroAppear 1s cubic-bezier(.2,.8,.2,1) both;
+}
+
+.hero-image {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: contain;
+    object-position: center;
+    border-radius: 19px;
+
+    transition: transform .8s cubic-bezier(.2,.8,.2,1),
+                filter .5s ease;
+}
+
+.hero-image-card:hover .hero-image {
+    transform: scale(1.018);
+    filter: saturate(1.06);
+}
+
+@keyframes heroAppear {
+    from {
+        opacity: 0;
+        transform: translateY(25px) scale(.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* IMAGE SHINE */
+
+.hero-image-card::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 55%;
+    height: 100%;
+
+    background: linear-gradient(
+        110deg,
+        transparent,
+        rgba(255,255,255,.20),
+        transparent
+    );
+
+    transform: skewX(-20deg);
+    pointer-events: none;
+
+    animation: imageShine 4s ease-in-out 1.5s infinite;
+}
+
+@keyframes imageShine {
+    0%, 45% {
+        left: -120%;
+    }
+    75%, 100% {
+        left: 150%;
+    }
+}
+
+/* =========================
+   PROMPT CARD
+========================= */
+
+.prompt-card {
+    margin-top: 17px;
+    padding: 21px;
+
+    border-radius: 19px;
+
+    background: var(--glass);
+
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+
+    border: 1px solid var(--border);
+
+    box-shadow: var(--shadow);
+
+    position: relative;
+    overflow: hidden;
+
+    animation: cardAppear .8s cubic-bezier(.2,.8,.2,1) .15s both;
+
+    transition: box-shadow .4s ease,
+                transform .4s ease;
+}
+
+.prompt-card:hover {
+    box-shadow: 0 14px 42px rgba(30,80,55,.13);
+}
+
+.prompt-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #58c68c,
+        #16865b,
+        transparent
+    );
+
+    opacity: .7;
+}
+
+@keyframes cardAppear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* PROMPT HEADER */
+
+.prompt-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 12px;
+
+    margin-bottom: 15px;
+    padding-bottom: 14px;
+
+    border-bottom: 1px solid rgba(80,130,100,.13);
+}
+
+.prompt-heading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    font-family: var(--font-heading);
+    font-size: 18px;
+    font-weight: 800;
+    color: #1d3829;
+}
+
+.prompt-heading svg {
+    width: 24px;
+    height: 24px;
+    color: #21865c;
+
+    animation: terminalPulse 3s ease-in-out infinite;
+}
+
+@keyframes terminalPulse {
+    0%,100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.12);
+    }
+}
+
+/* PROMPT TEXT */
+
+.prompt-text {
+    color: #344b3d;
+    font-size: 14px;
+    line-height: 1.95;
+    font-family: var(--font-main);
+
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+
+    transition: opacity .3s ease;
+}
+
+.prompt-text.collapsed {
+    display: -webkit-box;
+    -webkit-line-clamp: 7;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* SHOW MORE */
+
+.show-more {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+
+    margin-top: 15px;
+    padding: 10px 17px;
+
+    border-radius: 11px;
+
+    background: rgba(222,241,229,.75);
+    color: #21865c;
+
+    border: 1px solid rgba(70,150,100,.15);
+
+    font-family: var(--font-heading);
+    font-size: 13px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: all .3s cubic-bezier(.2,.8,.2,1);
+}
+
+.show-more svg {
+    width: 17px;
+    height: 17px;
+    transition: transform .35s ease;
+}
+
+.show-more:hover {
+    background: #d7f2e0;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(22,134,91,.14);
+}
+
+.show-more:active {
+    transform: scale(.95);
+}
+
+/* =========================
+   ACTION BUTTONS
+========================= */
+
+.action-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 13px;
+
+    margin-top: 19px;
+
+    animation: cardAppear .8s ease .3s both;
+}
+
+.action-btn {
+    min-height: 55px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    border: none;
+    border-radius: 14px;
+
+    text-decoration: none;
+
+    font-family: var(--font-heading);
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: .4px;
+
+    cursor: pointer;
+
+    position: relative;
+    overflow: hidden;
+
+    transition:
+        transform .35s cubic-bezier(.2,.8,.2,1),
+        box-shadow .35s ease,
+        filter .35s ease;
+}
+
+/* BUTTON SHINE */
+
+.action-btn::before {
+    content: "";
+    position: absolute;
+
+    top: 0;
+    left: -120%;
+
+    width: 60%;
+    height: 100%;
+
+    background: linear-gradient(
+        110deg,
+        transparent,
+        rgba(255,255,255,.35),
+        transparent
+    );
+
+    transform: skewX(-20deg);
+    transition: left .7s ease;
+}
+
+.action-btn:hover::before {
+    left: 150%;
+}
+
+.action-btn:hover {
+    transform: translateY(-4px);
+    filter: brightness(1.06);
+}
+
+.action-btn:active {
+    transform: scale(.96);
+}
+
+/* COPY BUTTON */
+
+.copy-btn {
+    color: white;
+
+    background: linear-gradient(
+        135deg,
+        #167d55,
+        #20ad72,
+        #16865b
+    );
+
+    background-size: 200% 200%;
+
+    box-shadow: 0 7px 18px rgba(22,125,85,.20);
+
+    animation: gradientMove 5s ease infinite;
+}
+
+.copy-btn:hover {
+    box-shadow: 0 12px 28px rgba(22,125,85,.30);
+}
+
+@keyframes gradientMove {
+    0%,100% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+}
+
+/* TELEGRAM BUTTON */
+
+.telegram-btn {
+    color: white;
+
+    background: linear-gradient(
+        135deg,
+        #1769a8,
+        #229ed9
+    );
+
+    box-shadow: 0 7px 18px rgba(25,125,190,.20);
+}
+
+.telegram-btn:hover {
+    box-shadow: 0 12px 28px rgba(25,125,190,.30);
+}
+
+.action-btn svg {
+    width: 21px;
+    height: 21px;
+    flex-shrink: 0;
+
+    transition: transform .35s ease;
+}
+
+.action-btn:hover svg {
+    transform: scale(1.15) rotate(-5deg);
+}
+
+/* =========================
+   BOTTOM NAVIGATION
+========================= */
+
+.bottom-nav {
+    position: fixed;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: calc(100% - 30px);
+    max-width: 440px;
+
+    z-index: 999;
+
+    animation: bottomAppear .8s ease .5s both;
+}
+
+@keyframes bottomAppear {
+    from {
+        opacity: 0;
+        transform: translate(-50%,30px);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%,0);
+    }
+}
+
+.bottom-nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+
+    padding: 7px;
+    gap: 5px;
+
+    border-radius: 19px;
+
+    background: rgba(255,255,255,.83);
+
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+
+    border: 1px solid rgba(255,255,255,.95);
+
+    box-shadow: 0 7px 28px rgba(30,80,55,.13);
+}
+
+/* NAV ITEM */
+
+.bottom-nav-item {
+    flex: 1;
+    min-width: 0;
+
+    padding: 8px 4px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 4px;
+
+    border-radius: 13px;
+
+    color: #839187;
+    text-decoration: none;
+
+    font-family: var(--font-heading);
+    font-size: 10px;
+    font-weight: 750;
+
+    transition: all .35s cubic-bezier(.2,.8,.2,1);
+}
+
+.bottom-nav-item svg {
+    width: 21px;
+    height: 21px;
+
+    stroke-width: 1.8;
+
+    transition: transform .35s ease;
+}
+
+.bottom-nav-item.active {
+    color: #16865b;
+
+    background: rgba(218,242,226,.75);
+
+    border: 1px solid rgba(85,165,115,.16);
+}
+
+.bottom-nav-item:hover {
+    color: #16865b;
+    background: rgba(218,242,226,.55);
+    transform: translateY(-3px);
+}
+
+.bottom-nav-item:hover svg {
+    transform: scale(1.15) translateY(-1px);
+}
+
+.bottom-nav-item:active {
+    transform: scale(.93);
+}
+
+/* =========================
+   TOAST NOTIFICATION
+========================= */
+
+.toast {
+    position: fixed;
+    bottom: 95px;
+    left: 50%;
+
+    transform: translate(-50%,20px) scale(.9);
+
+    padding: 13px 20px;
+
+    border-radius: 13px;
+
+    color: white;
+    background: #16865b;
+
+    font-family: var(--font-heading);
+    font-size: 13px;
+    font-weight: 700;
+
+    opacity: 0;
+    pointer-events: none;
+
+    transition: all .4s cubic-bezier(.2,.8,.2,1);
+
+    z-index: 2000;
+
+    white-space: nowrap;
+
+    box-shadow: 0 7px 22px rgba(22,134,91,.25);
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translate(-50%,0) scale(1);
+}
+
+/* =========================
+   SCROLL REVEAL
+========================= */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(25px);
+    transition:
+        opacity .8s ease,
+        transform .8s cubic-bezier(.2,.8,.2,1);
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* =========================
+   DESKTOP RESPONSIVE
+========================= */
+
+@media (min-width: 900px) {
+
+    .main-container {
+        padding: 25px 30px 60px;
+    }
+
+    .hero-image {
+        border-radius: 23px;
+    }
+
+    .prompt-card {
+        padding: 27px;
+    }
+
+    .prompt-text {
+        font-size: 15px;
+    }
+
+    .action-buttons {
+        max-width: 580px;
+    }
+
+    .bottom-nav {
+        bottom: 18px;
+    }
+}
+
+/* =========================
+   MOBILE RESPONSIVE
+========================= */
+
+@media (max-width: 600px) {
+
+    .top-navbar {
+        width: calc(100% - 24px);
+        margin-top: 8px;
+        padding: 8px 11px;
+        border-radius: 15px;
+    }
+
+    .brand-image {
+        width: 38px;
+        height: 38px;
+    }
+
+    .brand-name {
+        font-size: 18px;
+    }
+
+    .main-container {
+        padding: 14px 12px 35px;
+    }
+
+    .hero-image-card,
+    .hero-image {
+        border-radius: 15px;
+    }
+
+    .prompt-card {
+        margin-top: 14px;
+        padding: 17px;
+        border-radius: 16px;
+    }
+
+    .prompt-heading {
+        font-size: 17px;
+    }
+
+    .prompt-text {
+        font-size: 13px;
+        line-height: 1.9;
+    }
+
+    .action-buttons {
+        grid-template-columns: 1fr;
+        gap: 11px;
+        margin-top: 15px;
+    }
+
+    .action-btn {
+        min-height: 52px;
+        font-size: 13px;
+        border-radius: 13px;
+    }
+
+    .bottom-nav {
+        bottom: 10px;
+        width: calc(100% - 25px);
+    }
+
+    .bottom-nav-inner {
+        padding: 5px;
+        border-radius: 17px;
+    }
+
+    .bottom-nav-item {
+        padding: 7px 4px;
+        font-size: 10px;
+    }
+
+    .bottom-nav-item svg {
+        width: 19px;
+        height: 19px;
+    }
+}
+
+/* =========================
+   ACCESSIBILITY
+========================= */
+
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid rgba(22,134,91,.5);
+    outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+    .reveal {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- =========================
+     TOP NAVBAR
+========================= -->
+
+<header class="top-navbar">
+
+    <a href="./" class="brand">
+
+        <div class="brand-image">
+
+            <!--
+            YOUR IMGBB PROFILE IMAGE
+
+            নিচের URL এর জায়গায় নিজের ImgBB Direct Image Link বসাবে।
+            -->
+
+            <img
+                src="https://i.ibb.co/Df1DLsTd/file-0000000008448211b5424efea8cd282d.png"
+                alt="LR Prompt Logo"
+                onerror="this.style.display='none'">
+
+        </div>
+
+        <span class="brand-name">
+            LR <span>Prompt</span>
+        </span>
+
+    </a>
+
+    <!-- TOP TELEGRAM ICON REMOVED -->
+
+</header>
+
+
+<!-- =========================
+     MAIN CONTENT
+========================= -->
+
+<main class="main-container">
+
+    <!-- HERO IMAGE -->
+
+    <section class="hero-image-card reveal">
+
+        <img
+            class="hero-image"
+
+            src="https://i.postimg.cc/L4tz92Y0/27236.png"
+
+            alt="ChatGPT Prompt Preview"
+
+            fetchpriority="high">
+
+    </section>
+
+
+    <!-- =========================
+         PROMPT CARD
+    ========================= -->
+
+    <section class="prompt-card reveal">
+
+        <div class="prompt-header">
+
+            <div class="prompt-heading">
+
+                <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round">
+
+                    <rect x="3" y="3" width="18" height="18" rx="4"/>
+
+                    <path d="m7 9 3 3-3 3"/>
+
+                    <path d="M13 15h4"/>
+
+                    <path d="M8 3V1"/>
+
+                    <path d="M16 3V1"/>
+
+                </svg>
+
+                Prompt Script
+
+            </div>
+
+        </div>
+
+
+        <!-- PROMPT TEXT -->
+
+        <div
+            class="prompt-text collapsed"
+            id="promptText">Create an ultra-realistic vertical 3:4 full-body photograph of me standing casually on a wet narrow village road beside a black Suzuki GSX-R150 motorcycle, facing forward and looking directly at the camera. Preserve my natural identity, hairstyle, facial features, and slim build from my reference photo. I have short messy black hair, a light beard, and a calm natural expression with direct eye contact. I wear an oversized white long-sleeve button-down shirt with an open collar and pushed-up sleeves, loose black trousers, and black slide sandals, one hand near the bike and the other at my shirt hem. The black motorcycle sits angled behind me with a glossy rear cowl, wet rear tire, and silver exhaust. Shoot from 15–20 meters away so I and the bike occupy 30–35% of the frame height in the lower-middle, with generous pale overcast sky and wet road. Background includes a dark metal gate with white pillars on the left, lush banana trees, dense green foliage, and a utility pole. Soft overcast daylight, shallow depth of field, creamy green bokeh, DSLR 4K photorealism. Do not zoom in, crop, add people or vehicles, or include text or watermarks. Match the reference image closely.</div>
+
+
+        <!-- SHOW MORE BUTTON -->
+
+        <button
+            class="show-more"
+            id="showMoreBtn"
+            onclick="togglePrompt()"
+            aria-expanded="false">
+
+            <span id="showMoreText">Show More</span>
+
+            <svg
+                id="showMoreIcon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round">
+
+                <path d="m6 9 6 6 6-6"/>
+
+            </svg>
+
+        </button>
+
+    </section>
+
+
+    <!-- =========================
+         ACTION BUTTONS
+    ========================= -->
+
+    <section class="action-buttons reveal">
+
+        <!-- COPY PROMPT -->
+
+        <button
+            class="action-btn copy-btn"
+            onclick="copyPrompt()">
+
+            <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round">
+
+                <rect x="8" y="8" width="13" height="13" rx="3"/>
+
+                <path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/>
+
+                <path d="M12 14h5"/>
+
+                <path d="M12 17h3"/>
+
+            </svg>
+
+            COPY PROMPT
+
+        </button>
+
+
+        <!-- TELEGRAM BUTTON -->
+
+        <a
+            href="https://t.me/Hridoyofficial021"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="action-btn telegram-btn">
+
+            <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round">
+
+                <path d="M21.5 3.5 14 21l-4.2-8.3L2 9.5 21.5 3.5Z"/>
+
+                <path d="m9.8 12.7 5.7-5.2"/>
+
+                <path d="m10 12.7 2.2 4.3"/>
+
+            </svg>
+
+            JOIN TELEGRAM
+
+        </a>
+
+    </section>
+
+</main>
+
+
+<!-- =========================
+     BOTTOM NAVIGATION
+========================= -->
+
+<nav class="bottom-nav">
+
+    <div class="bottom-nav-inner">
+
+        <!-- HOME -->
+
+        <a
+            href="./"
+            class="bottom-nav-item">
+
+            <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round">
+
+                <path d="m3 10 9-7 9 7"/>
+
+                <path d="M5 9v11h14V9"/>
+
+                <path d="M9 20v-7h6v7"/>
+
+                <path d="M3 10h18"/>
+
+            </svg>
+
+            <span>Home</span>
+
+        </a>
+
+
+        <!-- AI PROMPT -->
+
+        <a
+            href="./?tab=prompt"
+            class="bottom-nav-item active"
+            aria-current="page">
+
+            <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round">
+
+                <rect x="3" y="4" width="18" height="16" rx="5"/>
+
+                <path d="M8 10h.01M16 10h.01"/>
+
+                <path d="M8 14h8"/>
+
+                <path d="M12 1v3"/>
+
+                <path d="M12 20v3"/>
+
+            </svg>
+
+            <span>AI Prompt</span>
+
+        </a>
+
+
+        <!-- PRESET -->
+
+        <a
+            href="./?tab=preset"
+            class="bottom-nav-item">
+
+            <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round">
+
+                <path d="M4 7h9"/>
+
+                <path d="M17 7h3"/>
+
+                <circle cx="15" cy="7" r="2"/>
+
+                <path d="M4 17h3"/>
+
+                <path d="M11 17h9"/>
+
+                <circle cx="9" cy="17" r="2"/>
+
+                <path d="M4 12h16"/>
+
+            </svg>
+
+            <span>Preset</span>
+
+        </a>
+
+    </div>
+
+</nav>
+
+
+<!-- =========================
+     TOAST NOTIFICATION
+========================= -->
+
+<div
+    class="toast"
+    id="toast"
+    role="status"
+    aria-live="polite">
+
+    ✓ Copied Successfully!
+
+</div>
+
+
+<!-- =========================
+     JAVASCRIPT
+========================= -->
+
+<script>
+
+/* =========================
+   PROMPT DATA
+========================= */
+
+const activePrompt = {
+
+    prompt: document.getElementById("promptText").textContent.trim()
+
+};
+
+
+/* =========================
+   COPY PROMPT
+========================= */
+
+async function copyPrompt() {
+
+    try {
+
+        if (navigator.clipboard && window.isSecureContext) {
+
+            await navigator.clipboard.writeText(
+                activePrompt.prompt
+            );
+
+        } else {
+
+            const textarea = document.createElement("textarea");
+
+            textarea.value = activePrompt.prompt;
+
+            textarea.style.position = "fixed";
+            textarea.style.left = "-9999px";
+
+            document.body.appendChild(textarea);
+
+            textarea.select();
+
+            const success = document.execCommand("copy");
+
+            textarea.remove();
+
+            if (!success) {
+                throw new Error("Copy failed");
+            }
+
+        }
+
+        showToast("✓ Copied Successfully!");
+
+    }
+
+    catch (error) {
+
+        showToast("✕ Copy Failed!");
+
+    }
+
+}
+
+
+/* =========================
+   SHOW MORE / LESS
+========================= */
+
+function togglePrompt() {
+
+    const prompt = document.getElementById("promptText");
+
+    const text = document.getElementById("showMoreText");
+
+    const icon = document.getElementById("showMoreIcon");
+
+    const button = document.getElementById("showMoreBtn");
+
+    const expanded = prompt.classList.toggle("collapsed");
+
+    button.setAttribute("aria-expanded", String(!expanded));
+
+    if (expanded) {
+
+        text.textContent = "Show More";
+
+        icon.innerHTML = `
+            <path d="m6 9 6 6 6-6"/>
+        `;
+
+    }
+
+    else {
+
+        text.textContent = "Show Less";
+
+        icon.innerHTML = `
+            <path d="m18 15-6-6-6 6"/>
+        `;
+
+    }
+
+}
+
+
+/* =========================
+   TOAST NOTIFICATION
+========================= */
+
+let toastTimer;
+
+function showToast(message) {
+
+    const toast = document.getElementById("toast");
+
+    toast.textContent = message;
+
+    toast.classList.add("show");
+
+    clearTimeout(toastTimer);
+
+    toastTimer = setTimeout(() => {
+
+        toast.classList.remove("show");
+
+    }, 2500);
+
+}
+
+
+/* =========================
+   SCROLL REVEAL ANIMATION
+========================= */
+
+const revealElements = document.querySelectorAll(".reveal");
+
+if ("IntersectionObserver" in window) {
+
+    const revealObserver = new IntersectionObserver(
+
+        (entries, observer) => {
+
+            entries.forEach(entry => {
+
+                if (entry.isIntersecting) {
+
+                    entry.target.classList.add("visible");
+
+                    observer.unobserve(entry.target);
+
+                }
+
+            });
+
+        },
+
+        {
+            threshold: 0.08,
+            rootMargin: "0px 0px -30px 0px"
+        }
+
+    );
+
+    revealElements.forEach(element => {
+
+        revealObserver.observe(element);
+
+    });
+
+} else {
+
+    revealElements.forEach(element => {
+
+        element.classList.add("visible");
+
+    });
+
+}
+
+
+/* =========================
+   HERO IMAGE LOAD
+========================= */
+
+const heroImage = document.querySelector(".hero-image");
+
+heroImage.addEventListener("load", function() {
+
+    this.style.opacity = "1";
+
+});
+
+
+/* =========================
+   IMAGE ERROR HANDLING
+========================= */
+
+heroImage.addEventListener("error", function() {
+
+    this.style.opacity = ".5";
+
+});
+
+
+/* =========================
+   BUTTON RIPPLE EFFECT
+========================= */
+
+document.querySelectorAll(".action-btn").forEach(button => {
+
+    button.addEventListener("pointerdown", function(event) {
+
+        const ripple = document.createElement("span");
+
+        const rect = this.getBoundingClientRect();
+
+        const size = Math.max(rect.width, rect.height);
+
+        ripple.style.position = "absolute";
+        ripple.style.width = size + "px";
+        ripple.style.height = size + "px";
+        ripple.style.left = (event.clientX - rect.left - size / 2) + "px";
+        ripple.style.top = (event.clientY - rect.top - size / 2) + "px";
+
+        ripple.style.borderRadius = "50%";
+        ripple.style.background = "rgba(255,255,255,.30)";
+        ripple.style.transform = "scale(0)";
+        ripple.style.pointerEvents = "none";
+        ripple.style.animation = "rippleEffect .6s ease-out";
+
+        this.appendChild(ripple);
+
+        setTimeout(() => ripple.remove(), 650);
+
+    });
+
+});
+
+
+/* =========================
+   RIPPLE KEYFRAMES
+========================= */
+
+const rippleStyle = document.createElement("style");
+
+rippleStyle.textContent = `
+
+@keyframes rippleEffect {
+
+    to {
+        transform: scale(2.5);
+        opacity: 0;
+    }
+
+}
+
+`;
+
+document.head.appendChild(rippleStyle);
+
+
+/* =========================
+   END JAVASCRIPT
+========================= */
+
+</script>
+
+</body>
+</html>
